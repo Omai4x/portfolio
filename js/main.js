@@ -87,7 +87,7 @@
       description: 'End-to-end HMS handling patients, appointments, billing, and electronic medical records.',
       image: 'assets/projects/hms.jpg', stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind'],
       confidential: true },
-    { slug: 'student-result-management-system', title: 'Student Result Management System', year: '2026',
+    { slug: 'student-result-management-system', title: 'Student Result Management System', year: '2025',
       description: 'Automates result computation, grading, and transcript generation for schools.',
       image: 'assets/projects/srms.jpg', stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
       confidential: true },
