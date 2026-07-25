@@ -67,27 +67,27 @@
   ];
 
   const PROJECTS = [
-    { slug: 'hellena-hospital', title: 'Hellena Hospital', year: '2025',
+    { slug: 'hellena-hospital', title: 'Hellena Hospital', year: '2026',
       description: 'Website for Hellena Hospital — services, departments and appointment enquiries.',
       image: 'assets/projects/hellena-hospital.jpg', stack: ['Next.js', 'React', 'Tailwind'],
       demo: 'https://hellenahospital.com', demoEmbeddable: true },
-    { slug: 'averion', title: 'Averion', year: '2025',
+    { slug: 'averion', title: 'Averion', year: '2026',
       description: 'Brand & product website for Averion.',
       image: 'assets/projects/averion.jpg', stack: ['Next.js', 'React', 'Tailwind'],
       demo: 'https://getaverion.com', demoEmbeddable: true },
-    { slug: 'averion-hair', title: 'Averion Hair', year: '2025',
+    { slug: 'averion-hair', title: 'Averion Hair', year: '2026',
       description: 'E-commerce storefront for Averion Hair.',
       image: 'assets/projects/averion-hair.jpg', stack: ['Next.js', 'Tailwind', 'E-commerce'],
       demo: 'https://averionhair.com', demoEmbeddable: true },
-    { slug: 'swiftdrop', title: 'SwiftDrop', year: '2025',
+    { slug: 'swiftdrop', title: 'SwiftDrop', year: '2026',
       description: 'A real-time logistics & parcel delivery platform with live tracking and instant dispatch.',
       image: 'assets/projects/swiftdrop.jpg', stack: ['Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Socket.IO'],
       confidential: true },
-    { slug: 'hospital-management-system', title: 'Hospital Management System', year: '2024',
+    { slug: 'hospital-management-system', title: 'Hospital Management System', year: '2026',
       description: 'End-to-end HMS handling patients, appointments, billing, and electronic medical records.',
       image: 'assets/projects/hms.jpg', stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Tailwind'],
       confidential: true },
-    { slug: 'student-result-management-system', title: 'Student Result Management System', year: '2024',
+    { slug: 'student-result-management-system', title: 'Student Result Management System', year: '2026',
       description: 'Automates result computation, grading, and transcript generation for schools.',
       image: 'assets/projects/srms.jpg', stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
       confidential: true },
@@ -128,6 +128,12 @@
 
   const brandImg = (slug, hex, size, cls = '') =>
     `<img src="https://cdn.simpleicons.org/${slug}/${hex.replace('#', '')}" alt="" width="${size}" height="${size}" class="${cls}" loading="lazy" />`;
+
+  // Lucide dropped its brand icons (incl. "github"), so use an inline mark.
+  const githubSvg = (cls = '') =>
+    `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="${cls}"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`;
+  const socialIcon = (icon, cls) =>
+    icon === 'github' ? githubSvg(cls) : `<i data-lucide="${icon}" class="${cls}"></i>`;
 
   /* ─────────────────────────── Smooth scroll ─────────────────────────── */
   let lenis = null;
@@ -574,12 +580,12 @@
     const host = $('#socials');
     host.innerHTML = SOCIALS.map((s) => `
       <a href="${s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-all hover:border-white/25 hover:bg-white/[0.04]">
-        <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.06] text-white/70 transition-transform group-hover:scale-110"><i data-lucide="${s.icon}" class="h-[18px] w-[18px]"></i></span>
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.06] text-white/70 transition-transform group-hover:scale-110">${socialIcon(s.icon, 'h-[18px] w-[18px]')}</span>
         <span><span class="block text-sm font-medium text-white">${s.label}</span><span class="block text-xs text-white/45">${s.handle}</span></span>
       </a>`).join('');
 
     $('#footer-socials').innerHTML = SOCIALS.filter((s) => s.label !== 'Location').map((s) => `
-      <a href="${s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${s.label}" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white/60 transition-all hover:border-white/25 hover:text-white"><i data-lucide="${s.icon}" class="h-[17px] w-[17px]"></i></a>`).join('');
+      <a href="${s.href}" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${s.label}" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white/60 transition-all hover:border-white/25 hover:text-white">${socialIcon(s.icon, 'h-[17px] w-[17px]')}</a>`).join('');
   })();
 
   /* ─────────────────────────── Contact form (visual only) ─────────────────────────── */
