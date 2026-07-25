@@ -31,7 +31,7 @@ favicon.svg  robots.txt  sitemap.xml
 
 ## How it works
 
-- **Styling** — [Tailwind CSS via CDN](https://tailwindcss.com) with the custom theme (colors, fonts) configured inline in `index.html`. Bespoke classes (`.glass`, `.hud`, reveal, nav) live in `css/styles.css`.
+- **Styling** — [Tailwind CSS](https://tailwindcss.com) **precompiled** to a small static `css/tailwind.css` (only the classes actually used) for fast, render-blocking-free loads. Theme lives in `tailwind.config.js`; bespoke classes (`.glass`, `.hud`, reveal, nav) live in `css/styles.css`.
 - **Fonts** — Geist + Geist Mono from Google Fonts.
 - **Icons** — [Lucide](https://lucide.dev) (`<i data-lucide="…">`) for UI icons; [Simple Icons](https://simpleicons.org) CDN for brand logos.
 - **Smooth scroll** — [Lenis](https://github.com/darkroomengineering/lenis) via CDN.
@@ -46,6 +46,16 @@ All content lives in two places:
 - **Repeating lists** (skills, projects, timeline, stats, testimonials, socials, hero tech tiles) — edit the data arrays near the top of `js/main.js`.
 
 To swap images, replace files in `assets/` (keep the same names) or update the paths in the data arrays.
+
+### Rebuilding the CSS
+
+If you **add or remove Tailwind classes** (in `index.html` or `js/main.js`), regenerate the stylesheet:
+
+```bash
+npx tailwindcss@3 -c tailwind.config.js -i tailwind.input.css -o css/tailwind.css --minify
+```
+
+You only need this when class usage changes — the site otherwise runs with no build step.
 
 ### Contact form
 
