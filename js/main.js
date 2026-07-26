@@ -138,10 +138,11 @@
   /* ─────────────────────────── Smooth scroll ─────────────────────────── */
   let lenis = null;
   if (window.Lenis && !reduceMotion) {
+    // lerp mode feels more responsive than duration mode (less "catch-up" lag).
     lenis = new window.Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
       smoothWheel: true,
+      wheelMultiplier: 1,
       touchMultiplier: 1.5,
     });
     const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
@@ -517,15 +518,26 @@
 
     const container = $('#timeline');
     const progress = $('#timeline-progress');
-    const updateProgress = () => {
+    // rAF-throttled so the scroll listener never forces synchronous layout
+    // mid-scroll (that was the main source of scroll jank).
+    let ticking = false;
+    const compute = () => {
+      ticking = false;
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight;
+      // Skip work when the timeline is well off-screen.
+      if (rect.bottom < -100 || rect.top > vh + 100) return;
       const p = Math.min(Math.max((0.8 * vh - rect.top) / (0.4 * vh + rect.height), 0), 1);
       progress.style.transform = `scaleY(${p})`;
     };
-    updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    const onScrollTimeline = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(compute);
+    };
+    compute();
+    window.addEventListener('scroll', onScrollTimeline, { passive: true });
+    window.addEventListener('resize', onScrollTimeline);
   })();
 
   /* ─────────────────────────── Stats (counters) ─────────────────────────── */

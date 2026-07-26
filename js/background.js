@@ -1,6 +1,7 @@
 /* =========================================================================
    2D-canvas ambient background — drifting dust + twinkling starfield with
-   pointer parallax. Ports the former React-Three-Fiber Particles/Stars/Scene.
+   pointer parallax. Tuned to stay cheap on the main thread so it never
+   competes with smooth scrolling (fewer points, fillRect, capped DPR).
    ========================================================================= */
 (function () {
   'use strict';
@@ -15,15 +16,14 @@
   let stars = [];
   let running = true;
 
-  // Pointer, normalized to -1..1, eased for soft parallax.
   const pointer = { x: 0, y: 0 };
   const eased = { x: 0, y: 0 };
 
-  function isMobile() { return window.innerWidth < 768; }
+  const isMobile = () => window.innerWidth < 768;
 
   function counts() {
-    if (reduced) return { p: 220, s: 160 };
-    return isMobile() ? { p: 380, s: 200 } : { p: 850, s: 320 };
+    if (reduced) return { p: 160, s: 120 };
+    return isMobile() ? { p: 260, s: 140 } : { p: 440, s: 200 };
   }
 
   function seed() {
@@ -31,23 +31,24 @@
     particles = new Array(p).fill(0).map(() => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      z: 0.3 + Math.random() * 0.7,               // depth → size + parallax
-      r: 0.4 + Math.random() * 1.1,
-      speed: (0.12 + Math.random() * 0.35),        // upward drift (px/frame-ish)
-      o: 0.15 + Math.random() * 0.35,
+      z: 0.4 + Math.random() * 0.6,          // depth → size + parallax
+      size: 1 + Math.round(Math.random()),   // 1–2px squares (cheap)
+      speed: 0.1 + Math.random() * 0.3,      // upward drift
+      o: 0.14 + Math.random() * 0.3,
     }));
     stars = new Array(s).fill(0).map(() => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 0.3 + Math.random() * 0.9,
-      base: 0.25 + Math.random() * 0.5,
-      tw: Math.random() * Math.PI * 2,             // twinkle phase
-      tws: 0.4 + Math.random() * 1.2,
+      size: Math.random() < 0.5 ? 1 : 2,
+      base: 0.22 + Math.random() * 0.45,
+      tw: Math.random() * Math.PI * 2,
+      tws: 0.4 + Math.random() * 1.1,
     }));
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, isMobile() ? 1.5 : 2);
+    // Cap DPR at 1.5 — halves fill cost vs 2x on retina with no visible loss.
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
@@ -62,48 +63,37 @@
   function frame() {
     if (!running) return;
     t += 0.016;
-
-    // Ease pointer toward target for gentle camera-like parallax.
-    eased.x += (pointer.x - eased.x) * 0.04;
-    eased.y += (pointer.y - eased.y) * 0.04;
+    eased.x += (pointer.x - eased.x) * 0.045;
+    eased.y += (pointer.y - eased.y) * 0.045;
 
     ctx.clearRect(0, 0, w, h);
 
-    // ── Starfield (far, slowly twinkling) ──
+    // ── Starfield ──
     const sx = eased.x * 8, sy = eased.y * 6;
+    ctx.fillStyle = '#ffffff';
     for (let i = 0; i < stars.length; i++) {
       const st = stars[i];
-      const op = st.base + Math.sin(t * st.tws + st.tw) * 0.18;
-      ctx.globalAlpha = Math.max(0, op) * 0.8;
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(st.x + sx, st.y + sy, st.r, 0, Math.PI * 2);
-      ctx.fill();
+      const op = st.base + Math.sin(t * st.tws + st.tw) * 0.16;
+      ctx.globalAlpha = op > 0 ? op * 0.8 : 0;
+      ctx.fillRect(st.x + sx, st.y + sy, st.size, st.size);
     }
 
-    // ── Dust particles (drift up, wrap, pointer parallax by depth) ──
-    ctx.globalCompositeOperation = 'lighter';
+    // ── Dust particles ──
+    ctx.fillStyle = '#8a8f99';
     for (let i = 0; i < particles.length; i++) {
       const pt = particles[i];
       if (!reduced) {
         pt.y -= pt.speed;
         if (pt.y < -4) { pt.y = h + 4; pt.x = Math.random() * w; }
       }
-      const px = pt.x + eased.x * 26 * pt.z;
-      const py = pt.y + eased.y * 18 * pt.z;
       ctx.globalAlpha = pt.o;
-      ctx.fillStyle = '#8a8f99';
-      ctx.beginPath();
-      ctx.arc(px, py, pt.r * pt.z + 0.3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillRect(pt.x + eased.x * 24 * pt.z, pt.y + eased.y * 16 * pt.z, pt.size, pt.size);
     }
-    ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
 
     requestAnimationFrame(frame);
   }
 
-  // ── Events ──
   window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
