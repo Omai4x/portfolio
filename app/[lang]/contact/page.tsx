@@ -9,12 +9,12 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 export default async function ContactPage({ params }: LangParams) {
-  const { t } = await resolveLang(params);
+  const { lang, t } = await resolveLang(params);
   const p = t.pages.contact;
   return (
     <>
       <PageHeader tag={p.title} title={p.heading} muted={p.headingMuted} intro={p.intro} />
-      <Contact t={t} />
+      <Contact lang={lang} t={t} />
     </>
   );
 }

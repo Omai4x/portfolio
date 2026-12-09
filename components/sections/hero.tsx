@@ -8,6 +8,7 @@ import { company, site, studio } from "@/lib/site";
 import { getProjects } from "@/lib/projects";
 import { fill, href, type Dictionary, type Locale } from "@/lib/i18n";
 import { ProjectLogo } from "@/components/project-logo";
+import { Availability } from "@/components/availability";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -41,10 +42,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p className="tag">
             {site.name} · {h.tag} {new Date().getFullYear()}
           </p>
-          <p className="inline-flex items-center gap-2 text-sm text-fg-2">
-            <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
-            {h.available}
-          </p>
+          <Availability lang={lang} t={t} />
         </motion.div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">

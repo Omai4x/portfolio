@@ -5,6 +5,7 @@ import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/icons";
 import { CopyEmail } from "@/components/copy-email";
 import { ContactForm } from "@/components/contact-form";
+import { Availability } from "@/components/availability";
 import { Reveal } from "@/components/reveal";
 
 const links = [
@@ -76,7 +77,7 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
 }
 
 /** The contact page body: the form, then direct channels. */
-export function Contact({ t }: { t: Dictionary }) {
+export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <section className="section">
       <div className="container-page grid gap-10 lg:grid-cols-12">
@@ -103,11 +104,8 @@ export function Contact({ t }: { t: Dictionary }) {
               </li>
             ))}
             <li className="rounded-[18px] border border-line p-5 text-sm text-fg-2">
-              <p className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
-                {t.hero.available}
-              </p>
-              <p className="mt-2 text-muted">{t.pages.contact.intro}</p>
+              <Availability lang={lang} t={t} />
+              <p className="mt-4 text-muted">{t.pages.contact.intro}</p>
             </li>
           </ul>
         </Reveal>
