@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
-      { source: "/", destination: "/en", permanent: false },
+      { source: "/", destination: "/en", permanent: true },
       // Links without a language prefix go to the English page.
       {
         source: "/:path(work|projects|about|services|experience|contact)/:rest*",

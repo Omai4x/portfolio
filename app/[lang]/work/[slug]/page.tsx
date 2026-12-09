@@ -6,6 +6,7 @@ import { getProject, getProjects, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 import { href, locales } from "@/lib/i18n";
 import { pageMeta, resolveLang } from "@/lib/page";
+import { breadcrumbLd, ld, projectLd } from "@/lib/seo";
 import { ProjectCover } from "@/components/project-cover";
 import { ProjectLogo } from "@/components/project-logo";
 import { StatusDot } from "@/components/status";
@@ -23,10 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await resolveLang(params);
   const project = getProject(lang, slug);
   if (!project) return {};
-  return {
-    ...pageMeta(lang, `/work/${slug}`, project.title, project.summary),
-    openGraph: { title: project.title, description: project.summary, images: project.image ? [project.image] : undefined },
-  };
+  return pageMeta(lang, `/work/${slug}`, project.title, project.summary, project.image);
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -44,8 +42,18 @@ export default async function ProjectPage({ params }: Params) {
     { k: L.type, v: t.category[project.category] },
   ];
 
+  const jsonLd = ld(
+    projectLd(lang, project),
+    breadcrumbLd([
+      { name: site.name, path: `/${lang}` },
+      { name: t.nav.projects, path: `/${lang}/projects` },
+      { name: project.title, path: `/${lang}/work/${project.slug}` },
+    ]),
+  );
+
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <header className="border-b border-line pt-36 pb-16 sm:pt-44">
         <div className="container-page">
           <Link href={href(lang, "/projects")} className="tag mb-10 inline-flex items-center gap-2 hover:text-fg">

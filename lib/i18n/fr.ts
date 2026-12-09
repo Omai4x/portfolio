@@ -2,6 +2,8 @@ import type { Dictionary } from "./en";
 
 const fr: Dictionary = {
   meta: {
+    seoTitle: "Développeur full-stack & designer à Cotonou, Bénin",
+    keywords: ["Emmanuel Okechukwu", "Emmanuel.Dev", "développeur full-stack Cotonou", "développeur full-stack Bénin", "développeur web Cotonou", "développeur d'applications mobiles Bénin", "création de site web Cotonou", "développeur Next.js", "NeoWeb Services", "Techlix Inc", "Glitch & Gloom Studios"],
     role: "Ingénieur logiciel & designer",
     description:
       "Emmanuel Okechukwu est développeur full-stack et designer à Cotonou, au Bénin, et l'un des meilleurs de la ville. Fondateur de NeoWeb Services, il conçoit des sites web, des applications mobiles et les plateformes qui les font tourner.",

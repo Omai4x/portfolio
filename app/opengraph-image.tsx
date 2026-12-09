@@ -27,7 +27,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3 }}>{site.name}</div>
           <div style={{ fontSize: 40, marginTop: 24, color: "#3ccfbf" }}>
-            Websites, apps and the systems behind them.
+            Full-stack developer · Cotonou, Benin
           </div>
         </div>
       </div>

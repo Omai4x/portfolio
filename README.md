@@ -22,6 +22,16 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 
 It's used for canonical URLs, the sitemap, `robots.txt` and Open Graph images.
 
+## SEO and environment variables
+
+| Variable | What it does |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | The public address, e.g. `https://your-domain.com`. Optional on Vercel/Netlify, which supply their production URL automatically; set it once you use a custom domain. |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | The code from Google Search Console's "HTML tag" verification. |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | Optional form service URL (e.g. Formspree) so the contact form sends without opening an email app. |
+
+After the first deploy, add the site in Google Search Console and submit `/sitemap.xml`.
+
 ## Editing content
 
 | What | Where |

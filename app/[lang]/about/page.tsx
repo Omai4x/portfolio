@@ -9,10 +9,11 @@ import { Reveal } from "@/components/reveal";
 import { company, site, techlix } from "@/lib/site";
 import { href } from "@/lib/i18n";
 import { pageMeta, resolveLang, type LangParams } from "@/lib/page";
+import { breadcrumbLd, ld } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const { lang, t } = await resolveLang(params);
-  return pageMeta(lang, "/about", t.pages.about.title, t.meta.description);
+  return pageMeta(lang, "/about", `${t.pages.about.title} · ${t.meta.seoTitle}`, t.meta.description, "/portrait/emmanuel.jpg");
 }
 
 export default async function AboutPage({ params }: LangParams) {
@@ -26,8 +27,17 @@ export default async function AboutPage({ params }: LangParams) {
   ];
   const [first, ...rest] = site.name.split(" ");
 
+  const jsonLd = ld(
+    { "@type": "ProfilePage", url: `${site.url}/${lang}/about`, mainEntity: { "@id": `${site.url}/#person` } },
+    breadcrumbLd([
+      { name: site.name, path: `/${lang}` },
+      { name: t.pages.about.title, path: `/${lang}/about` },
+    ]),
+  );
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <header className="border-b border-line pt-36 pb-16 sm:pt-44">
         <div className="container-page grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">

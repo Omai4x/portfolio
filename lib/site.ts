@@ -1,12 +1,24 @@
+function siteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const netlify = process.env.URL;
+  const url = explicit || (vercel && `https://${vercel}`) || netlify || "http://localhost:3000";
+  return url.replace(/\/$/, "");
+}
+
 export const site = {
   name: "Emmanuel Okechukwu",
   shortName: "Emmanuel",
-  role: "Software Engineer & Designer",
+  role: "Full-Stack Developer & Designer",
   description:
-    "Emmanuel Okechukwu is a software engineer, designer and the founder of NeoWeb Services, building websites, mobile apps and the platforms behind them.",
-  // Set NEXT_PUBLIC_SITE_URL in Vercel/Netlify once the domain is known.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+    "Emmanuel Okechukwu is a full-stack developer and designer in Cotonou, Benin, and the founder of NeoWeb Services, building websites, mobile apps and the platforms behind them.",
+  alternateNames: ["Emmanuel.Dev", "Omai4x"],
+  // The public address. NEXT_PUBLIC_SITE_URL wins (set it once you have a custom domain);
+  // otherwise Vercel's or Netlify's production URL is used automatically.
+  url: siteUrl(),
   location: "Remote",
+  city: "Cotonou",
+  country: "BJ",
   email: "emmanuelokechukwu291@gmail.com",
   github: "https://github.com/Omai4x",
   linkedin: "https://www.linkedin.com/in/emmanuel-okechukwu-05878a289",

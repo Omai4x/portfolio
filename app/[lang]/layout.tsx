@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { Loader, NavProgress } from "@/components/loader";
 import { site } from "@/lib/site";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { ld, personLd, websiteLd } from "@/lib/seo";
 import "../globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -24,21 +25,34 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
+  const title = `${site.name} · ${t.meta.seoTitle}`;
   return {
     metadataBase: new URL(site.url),
-    title: { default: `${site.name} · ${t.meta.role}`, template: `%s · ${site.name}` },
+    title: { default: title, template: `%s · ${site.name}` },
     description: t.meta.description,
-    authors: [{ name: site.name }],
-    alternates: { canonical: `/${lang}`, languages: { en: "/en", fr: "/fr" } },
+    keywords: [...t.meta.keywords],
+    applicationName: "Emmanuel.Dev",
+    authors: [{ name: site.name, url: `${site.url}/${lang}/about` }],
+    creator: site.name,
+    publisher: site.name,
+    category: "technology",
+    alternates: { canonical: `/${lang}`, languages: { en: "/en", fr: "/fr", "x-default": "/en" } },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: {
       type: "website",
-      siteName: site.name,
+      url: `/${lang}`,
+      siteName: "Emmanuel.Dev",
       locale: lang === "fr" ? "fr_FR" : "en_US",
-      title: `${site.name} · ${t.meta.role}`,
+      alternateLocale: lang === "fr" ? ["en_US"] : ["fr_FR"],
+      title,
       description: t.meta.description,
-      images: ["/opengraph-image"],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", title, description: t.meta.description, images: ["/opengraph-image"] },
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : undefined,
+    formatDetection: { telephone: false },
   };
 }
 
@@ -54,19 +68,6 @@ export default async function RootLayout({ children, params }: Props) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
 
-  const personLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    url: site.url,
-    email: `mailto:${site.email}`,
-    jobTitle: t.meta.role,
-    image: `${site.url}${site.portrait}`,
-    sameAs: [site.github, site.linkedin],
-    knowsLanguage: ["en", "fr", "ig"],
-    alumniOf: "St Salomon University",
-    founder: { "@type": "Organization", name: "NeoWeb Services" },
-  };
 
   return (
     <html lang={lang} suppressHydrationWarning className={`${geist.variable} ${mono.variable} ${bricolage.variable}`}>
@@ -84,7 +85,7 @@ export default async function RootLayout({ children, params }: Props) {
           <main id="main">{children}</main>
           <Footer lang={lang} t={t} />
         </Providers>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(personLd(lang, t), websiteLd(lang)) }} />
       </body>
     </html>
   );

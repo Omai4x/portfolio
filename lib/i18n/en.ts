@@ -1,5 +1,7 @@
 const en = {
   meta: {
+    seoTitle: "Full-Stack Developer & Designer in Cotonou, Benin",
+    keywords: ["Emmanuel Okechukwu", "Emmanuel.Dev", "full-stack developer Cotonou", "full-stack developer Benin", "web developer Cotonou", "mobile app developer Benin", "Next.js developer", "React developer", "NeoWeb Services", "Techlix Inc", "Glitch & Gloom Studios"],
     role: "Software Engineer & Designer",
     description:
       "Emmanuel Okechukwu is a full-stack developer and designer in Cotonou, Benin, and one of the best in the city. He founded NeoWeb Services and builds websites, mobile apps and the platforms behind them.",
