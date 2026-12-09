@@ -1,24 +1,7 @@
-"use client";
+import type { Dictionary } from "@/lib/i18n";
 
-import { useEffect, useState } from "react";
-import type { Dictionary, Locale } from "@/lib/i18n";
-
-/** Status pill: availability plus the current time in Cotonou. */
-export function Availability({ lang, t, className = "" }: { lang: Locale; t: Dictionary; className?: string }) {
-  const [time, setTime] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "Africa/Porto-Novo",
-    });
-    const tick = () => setTime(fmt.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 30_000);
-    return () => window.clearInterval(id);
-  }, [lang]);
-
+/** Status pill: available for new projects. */
+export function Availability({ t, className = "" }: { t: Dictionary; className?: string }) {
   const b = t.availability;
   return (
     <p className={`inline-flex items-center gap-3 rounded-full border border-line bg-elev p-1 pr-4 text-sm ${className}`}>
@@ -30,12 +13,6 @@ export function Availability({ lang, t, className = "" }: { lang: Locale; t: Dic
         {b.status}
       </span>
       <span className="text-fg-2">{b.label}</span>
-      <span className="hidden items-center gap-3 text-muted sm:inline-flex">
-        <span className="h-3.5 w-px bg-line-strong" aria-hidden="true" />
-        <span>
-          {b.city} <span className="font-mono text-[0.8rem] text-fg-2 tabular-nums">{time ?? "--:--"}</span>
-        </span>
-      </span>
     </p>
   );
 }

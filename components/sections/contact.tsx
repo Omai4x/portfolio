@@ -104,7 +104,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
               </li>
             ))}
             <li className="rounded-[18px] border border-line p-5 text-sm text-fg-2">
-              <Availability lang={lang} t={t} />
+              <Availability t={t} />
               <p className="mt-4 text-muted">{t.pages.contact.intro}</p>
             </li>
           </ul>

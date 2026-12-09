@@ -42,7 +42,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p className="tag">
             {site.name} · {h.tag} {new Date().getFullYear()}
           </p>
-          <Availability lang={lang} t={t} />
+          <Availability t={t} />
         </motion.div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">

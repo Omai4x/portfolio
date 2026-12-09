@@ -8,7 +8,7 @@ const fr: Dictionary = {
     description:
       "Emmanuel Okechukwu est développeur full-stack et designer à Cotonou, au Bénin, et l'un des meilleurs de la ville. Fondateur de NeoWeb Services, il conçoit des sites web, des applications mobiles et les plateformes qui les font tourner.",
   },
-  availability: { status: "Disponible", label: "pour de nouveaux projets", city: "Cotonou" },
+  availability: { status: "Disponible", label: "pour de nouveaux projets" },
   nav: {
     work: "Réalisations",
     projects: "Projets",
