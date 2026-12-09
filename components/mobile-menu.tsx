@@ -2,11 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
+import { href, type Dictionary, type Locale } from "@/lib/i18n";
 
-export function MobileMenu() {
+export function MobileMenu({ lang, t }: { lang: Locale; t: Dictionary }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -20,36 +25,43 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        aria-label={open ? "Close menu" : "Open menu"}
-        className="grid h-9 w-9 place-items-center rounded-full border border-line"
+        aria-label={open ? t.ui.menuClose : t.ui.menuOpen}
+        className="icon-pill"
       >
-        {open ? <X size={16} /> : <Menu size={16} />}
+        {open ? <X size={18} /> : <Menu size={18} />}
       </button>
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col bg-bg px-5 pt-6"
+          className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-line bg-bg px-5 pt-4 pb-10"
         >
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="border-b border-line py-5 font-serif text-4xl"
-            >
-              {item.label}
+          <ul>
+            {nav.map((item) => (
+              <li key={item.key} className="border-b border-line">
+                <Link
+                  href={href(lang, item.path)}
+                  className="flex items-center justify-between py-4 font-display text-2xl font-semibold tracking-tight"
+                >
+                  {t.nav[item.key]} <ArrowUpRight size={18} className="text-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 grid gap-3">
+            <Link href={href(lang, "/contact")} className="pill pill-solid w-full">
+              {t.cta.talk} <ArrowUpRight size={16} />
             </Link>
-          ))}
-          <a href={site.resume} download className="mt-8 label">
-            Download résumé ↓
-          </a>
+            <a href={site.resume} download className="pill pill-line w-full">
+              {t.cta.resume}
+            </a>
+          </div>
         </nav>
       )}
     </div>

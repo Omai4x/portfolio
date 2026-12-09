@@ -1,67 +1,51 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { categories, projects, type Category } from "@/lib/projects";
+import { categories, getProjects } from "@/lib/projects";
+import { href, type Dictionary, type Locale } from "@/lib/i18n";
+import { ProjectLogo } from "@/components/project-logo";
 import { StatusDot } from "@/components/status";
+import { Reveal } from "@/components/reveal";
 
-type Filter = "All" | Category;
-const filters: Filter[] = ["All", ...categories];
-
-export function ProjectIndex() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-
+/** Every project, grouped by kind, as a four-column directory. */
+export function ProjectIndex({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const projects = getProjects(lang);
   return (
-    <div className="mt-28">
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <h3 className="font-serif text-3xl tracking-tight">
-          All projects <span className="text-muted">({projects.length})</span>
-        </h3>
-        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
-              className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-                filter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg"
-              }`}
-            >
-              {f}
-            </button>
-          ))}
+    <section className="section">
+      <div className="container-page">
+        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((cat, ci) => {
+            const items = projects.filter((p) => p.category === cat);
+            return (
+              <Reveal key={cat} delay={ci * 0.06}>
+                <div className="border-t-2 border-fg pt-4">
+                  <div className="flex items-baseline justify-between">
+                    <h2 className="text-[1.5rem]">{t.category[cat]}</h2>
+                    <span className="font-mono text-sm text-muted">{String(items.length).padStart(2, "0")}</span>
+                  </div>
+                  <p className="mt-2 min-h-[2.8em] text-sm text-muted">{t.categoryBlurb[cat]}</p>
+                  <ul className="mt-5">
+                    {items.map((p) => (
+                      <li key={p.slug} className="border-t border-line">
+                        <Link href={href(lang, `/work/${p.slug}`)} className="group flex items-center gap-3 py-3.5">
+                          <ProjectLogo project={p} size={36} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-medium transition-colors group-hover:text-accent">{p.title}</span>
+                            <span className="flex items-center gap-2 text-xs text-muted">
+                              {p.year} <StatusDot status={p.status} label={t.status[p.status]} />
+                            </span>
+                          </span>
+                          <span className="text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg" aria-hidden="true">
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
-
-      <ul className="border-t border-line">
-        {shown.map((p) => (
-          <li key={p.slug} className="border-b border-line">
-            <Link
-              href={`/work/${p.slug}`}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-5 transition-colors hover:bg-surface/60 sm:grid-cols-[4rem_1.4fr_1fr_8rem_1.5rem] sm:px-3"
-            >
-              <span className="label hidden sm:block">{p.year}</span>
-              <span>
-                <span className="font-medium">{p.title}</span>
-                <span className="mt-0.5 block text-sm text-muted sm:hidden">{p.category}</span>
-              </span>
-              <span className="hidden text-sm text-muted sm:block">
-                {p.category} · {p.stack.slice(0, 3).join(", ")}
-              </span>
-              <span className="hidden sm:block">
-                <StatusDot status={p.status} />
-              </span>
-              <ArrowRight
-                size={16}
-                className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent"
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    </section>
   );
 }

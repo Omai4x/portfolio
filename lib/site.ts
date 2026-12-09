@@ -3,7 +3,7 @@ export const site = {
   shortName: "Emmanuel",
   role: "Software Engineer & Designer",
   description:
-    "Emmanuel Okechukwu is a software engineer and designer building websites, mobile apps and the platforms behind them — from hospital systems to marketplaces.",
+    "Emmanuel Okechukwu is a software engineer, designer and the founder of NeoWeb Services, building websites, mobile apps and the platforms behind them.",
   // Set NEXT_PUBLIC_SITE_URL in Vercel/Netlify once the domain is known.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   location: "Remote",
@@ -18,30 +18,15 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
+  { key: "work", path: "/work" },
+  { key: "projects", path: "/projects" },
+  { key: "about", path: "/about" },
+  { key: "services", path: "/services" },
+  { key: "experience", path: "/experience" },
+  { key: "contact", path: "/contact" },
 ] as const;
 
-export const capabilities = [
-  {
-    title: "Product engineering",
-    body: "Full-stack web apps with Next.js, TypeScript and Convex — auth, roles, payments and admin dashboards included.",
-  },
-  {
-    title: "Mobile",
-    body: "Native Android in Kotlin and Jetpack Compose, and cross-platform apps with React Native and Expo.",
-  },
-  {
-    title: "Websites",
-    body: "Fast, bilingual, search-friendly marketing sites and storefronts for businesses across West Africa.",
-  },
-  {
-    title: "Design",
-    body: "Interface design, design systems and brand work in Figma, Photoshop and Illustrator.",
-  },
-] as const;
+
 
 export const stack = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Three.js"] },
@@ -52,3 +37,39 @@ export const stack = [
   { group: "Security & networking", items: ["Firewalls & VPNs", "TCP/IP, DNS, DHCP", "Wireshark", "Nmap", "Incident response basics"] },
   { group: "Tools", items: ["Git", "Docker", "Linux", "Vercel", "Turborepo", "Vitest"] },
 ] as const;
+
+export const company = {
+  name: "NeoWeb Services",
+  role: "Founder",
+  logo: "/logo/mylogo.png",
+  description: "Websites and mobile apps for businesses in Benin.",
+} as const;
+
+export const techlix = {
+  name: "Techlix Inc",
+  role: "Lead Developer",
+  url: "https://techlixinc.com",
+  logo: "/logos/techlix.webp",
+} as const;
+
+export const studio = {
+  name: "Glitch & Gloom Studios",
+  role: "Lead Developer",
+  tagline: "Games from the static.",
+  description:
+    "An independent game studio in Lagos making games with stories and style rooted in West African folklore and modern Nigerian life. I lead development across the studio's games and web.",
+  url: "https://glitchandgloomstudios.org",
+  lockup: "/logos/glitch-and-gloom-lockup.webp",
+  emblem: "/logos/glitch-and-gloom.webp",
+  game: {
+    name: "Madam Koi Koi",
+    type: "First-person horror",
+    status: "Out now",
+    blurb:
+      "Based on the boarding-school legend of the teacher in red heels. Track her by sound, stay out of the dark, and never look at her.",
+    playUrl: "https://play.glitchandgloomstudios.org/madam-koi-koi/",
+    icon: "/logos/madam-koi-koi.webp",
+  },
+} as const;
+
+

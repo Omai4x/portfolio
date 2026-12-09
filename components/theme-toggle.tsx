@@ -1,23 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
-export function ThemeToggle() {
+/** Theme switch where the new theme grows in a circle out of the button (View Transitions API). */
+export function ThemeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
-  const isDark = mounted && resolvedTheme === "dark";
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const next = resolvedTheme === "light" ? "dark" : "light";
+    const root = document.documentElement;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduced) {
+      setTheme(next);
+      return;
+    }
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty("--tx-x", `${x}px`);
+    root.style.setProperty("--tx-y", `${y}px`);
+    root.style.setProperty("--tx-r", `${r}px`);
+    const vt = document.startViewTransition(() => {
+      root.classList.remove("light", "dark");
+      root.classList.add(next);
+      root.style.colorScheme = next;
+      flushSync(() => setTheme(next));
+    });
+    root.classList.add("theme-switching");
+    vt.finished.finally(() => root.classList.remove("theme-switching"));
+  };
+
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-surface"
-    >
-      {mounted ? (isDark ? <Sun size={16} /> : <Moon size={16} />) : <span className="h-4 w-4" />}
+    <button type="button" className="icon-pill" onClick={toggle} aria-label={label}>
+      <Sun size={17} className="hidden dark:block" />
+      <Moon size={17} className="block dark:hidden" />
     </button>
   );
 }

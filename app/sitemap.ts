@@ -1,10 +1,15 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
+import { locales } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    ...projects.map((p) => ({ url: `${site.url}/work/${p.slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
-  ];
+  const paths = ["", ...nav.map((n) => n.path), ...projects.map((p) => `/work/${p.slug}`)];
+  return paths.flatMap((path) =>
+    locales.map((lang) => ({
+      url: `${site.url}/${lang}${path}`,
+      alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`])) },
+      priority: path === "" ? 1 : path.startsWith("/work/") ? 0.6 : 0.8,
+    })),
+  );
 }

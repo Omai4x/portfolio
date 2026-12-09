@@ -1,17 +1,17 @@
 import type { Status } from "@/lib/projects";
 
 const tone: Record<Status, string> = {
-  Live: "bg-emerald-500",
-  "Launching soon": "bg-amber-500",
-  "In development": "bg-sky-500",
-  Private: "bg-zinc-400",
+  Live: "text-ok",
+  "Launching soon": "text-warn",
+  "In development": "text-info",
+  Private: "text-muted",
 };
 
-export function StatusDot({ status }: { status: Status }) {
+export function StatusDot({ status, label }: { status: Status; label?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-      <span className={`h-1.5 w-1.5 rounded-full ${tone[status]}`} aria-hidden="true" />
-      {status}
+    <span className={`inline-flex items-center gap-1.5 font-mono text-[0.7rem] tracking-wide whitespace-nowrap uppercase ${tone[status]}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+      {label ?? status}
     </span>
   );
 }

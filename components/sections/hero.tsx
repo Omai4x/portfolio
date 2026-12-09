@@ -1,75 +1,131 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { site } from "@/lib/site";
-import { projects } from "@/lib/projects";
-import { Reveal } from "@/components/reveal";
+import { company, site, studio } from "@/lib/site";
+import { getProjects } from "@/lib/projects";
+import { fill, href, type Dictionary, type Locale } from "@/lib/i18n";
+import { ProjectLogo } from "@/components/project-logo";
 
-export function Hero() {
-  const live = projects.filter((p) => p.status === "Live").length;
+const ease = [0.16, 1, 0.3, 1] as const;
+
+export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const h = t.hero;
+  // One tile per logo (Hellena HMS and the Hellena site share a mark).
+  const strip = getProjects(lang)
+    .filter((p, i, all) => p.logo && all.findIndex((q) => q.logo === p.logo) === i)
+    .slice(0, 8);
+  const meta = [
+    { k: h.metaRole, v: t.meta.role },
+    { k: h.metaFounder, v: company.name },
+    { k: h.metaLead, v: h.lead },
+    { k: h.metaBased, v: h.based },
+  ];
+  const [before, after] = fill(h.intro, { company: "\u0000", studio: "\u0001" }).split("\u0000");
+  const [middle, end] = after.split("\u0001");
+
+  const up = (delay: number) => ({
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay, duration: 0.9, ease },
+  });
+
+  const lines = [h.line1, h.line2, null];
+
   return (
-    <section className="container-page pt-14 pb-20 md:pt-24 md:pb-28">
-      <div className="grid items-end gap-12 md:grid-cols-12">
-        <div className="md:col-span-8">
-          <Reveal>
-            <p className="label flex items-center gap-2">
-              {site.available && (
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-              )}
-              {site.available ? "Available for new projects" : site.role}
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-6 font-serif text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em]">
-              I design and build software people <em className="text-accent">rely on</em> — websites, apps and
-              the systems behind them.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-8 max-w-xl text-lg text-muted">
-              I&apos;m {site.name}, a software engineer and designer. Below are {projects.length} of my projects,
-              from a hospital&apos;s entire management system to native Android apps; {live} of them are live today.
-            </p>
-          </Reveal>
-          <Reveal delay={0.24}>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link
-                href="/#work"
-                className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-85"
-              >
-                See the work <ArrowDown size={15} />
-              </Link>
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:bg-surface"
-              >
-                Email me <ArrowUpRight size={15} />
-              </a>
-            </div>
-          </Reveal>
-        </div>
+    <section className="pt-32 sm:pt-40">
+      <div className="container-page">
+        <motion.div {...up(0)} className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <p className="tag">
+            {site.name} · {h.tag} {new Date().getFullYear()}
+          </p>
+          <p className="inline-flex items-center gap-2 text-sm text-fg-2">
+            <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
+            {h.available}
+          </p>
+        </motion.div>
 
-        <Reveal delay={0.2} className="md:col-span-4">
-          <figure className="mx-auto max-w-[240px] md:max-w-[320px] md:ml-auto md:mr-0">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-surface">
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <h1 className="text-[clamp(2.5rem,5.4vw,5.1rem)] leading-[1]">
+              {lines.map((line, i) => (
+                <span key={i} className="block overflow-hidden pb-[0.06em]">
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: "105%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1, delay: 0.1 + i * 0.1, ease }}
+                  >
+                    {line ?? (
+                      <>
+                        {h.line3a} <span className="text-accent">{h.line3b}</span>
+                      </>
+                    )}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+
+            <motion.p {...up(0.45)} className="lead mt-9 max-w-[56ch]">
+              {before}
+              <span className="text-fg">{company.name}</span>
+              {middle}
+              <span className="text-fg">{studio.name}</span>
+              {end}
+            </motion.p>
+
+            <motion.div {...up(0.55)} className="mt-9 flex flex-wrap gap-3">
+              <Link href={href(lang, "/work")} className="pill pill-solid">
+                {t.cta.seeWork} <ArrowDown size={16} />
+              </Link>
+              <Link href={href(lang, "/contact")} className="pill pill-line">
+                {t.cta.talk} <ArrowUpRight size={16} />
+              </Link>
+            </motion.div>
+          </div>
+
+          <motion.figure {...up(0.25)} className="lg:col-span-4">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-line bg-elev">
               <Image
                 src={site.portrait}
-                alt={`Portrait of ${site.name}`}
+                alt={`${t.ui.portraitOf} ${site.name}`}
                 fill
                 priority
-                sizes="(min-width: 768px) 320px, 80vw"
-                className="object-cover"
+                sizes="(min-width: 1024px) 380px, 90vw"
+                className="object-cover object-top"
               />
             </div>
-            <figcaption className="label mt-3 flex justify-between">
-              <span>{site.name}</span>
-              <span>{site.location}</span>
-            </figcaption>
-          </figure>
-        </Reveal>
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+              {meta.map((m) => (
+                <div key={m.k}>
+                  <dt className="tag text-[0.62rem]">{m.k}</dt>
+                  <dd className="mt-0.5 leading-snug text-fg-2">{m.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </motion.figure>
+        </div>
+
+        <motion.div {...up(0.7)} className="mt-20 border-t border-line pt-6">
+          <p className="tag mb-5">{h.strip}</p>
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-line bg-line sm:grid-cols-4 lg:grid-cols-8">
+            {strip.map((p) => (
+              <li key={p.slug} className="bg-bg">
+                <Link
+                  href={href(lang, `/work/${p.slug}`)}
+                  className="group flex h-full flex-col items-center gap-3 px-3 py-5 text-center transition-colors hover:bg-elev"
+                >
+                  <span className="transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <ProjectLogo project={p} size={44} />
+                  </span>
+                  <span className="text-[0.8rem] leading-tight text-fg-2 group-hover:text-fg">{p.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

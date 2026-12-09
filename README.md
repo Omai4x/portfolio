@@ -1,4 +1,4 @@
-# Emmanuel Okechukwu — Portfolio
+# Emmanuel Okechukwu · Portfolio
 
 Personal portfolio built with **Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4**.
 Editorial, minimal design with light and dark themes (follows the system setting, with a toggle).
@@ -26,21 +26,23 @@ It's used for canonical URLs, the sitemap, `robots.txt` and Open Graph images.
 
 | What | Where |
 | --- | --- |
-| Projects (title, summary, highlights, stack, links, screenshot) | `lib/projects.ts` |
-| Experience timeline | `lib/experience.ts` |
-| Name, email, socials, capabilities, tech stack | `lib/site.ts` |
-| Page copy (hero, about, contact) | `components/sections/*.tsx` |
+| Projects (title, summary, highlights, stack, links, screenshot, logo) | `lib/projects.ts` (English), `lib/projects-fr.ts` (French copy) |
+| Experience, education, certifications, languages | `lib/experience.ts` (per language) |
+| Name, email, socials, nav, tech stack, NeoWeb / Techlix / studio | `lib/site.ts` |
+| All interface and page text | `lib/i18n/en.ts` and `lib/i18n/fr.ts` |
 
-- A project is shown in **Selected work** when `featured: true`; every project appears in the index and gets its own page at `/work/<slug>`.
-- Project screenshots go in `public/projects/`. A project with no `image` gets a typographic cover in its `tint` color.
+- The site is in English and French: every page lives at `/en/...` and `/fr/...`, and `/` redirects to `/en`.
+- Pages: home, `/work` (featured), `/projects` (full index), `/about`, `/services`, `/experience`, `/contact`, and `/work/<slug>` for every project.
+- A project is featured when `featured: true`. Screenshots go in `public/projects/`, logos in `public/logos/`. A project without an `image` gets a cover in its `tint` color with its logo.
 - Portrait: `public/portrait/emmanuel.jpg`. Résumé: `public/resume/emmanuel-okechukwu-resume.pdf`.
 
 ## Structure
 
 ```
-app/                 layout, home page, /work/[slug], sitemap, robots, OG image, icon
-components/          header, footer, theme toggle, project cover, reveal animation
-components/sections/ hero, featured work + project index, about, experience, contact
-lib/                 content data (site, projects, experience)
-public/              images, portrait, résumé
+app/[lang]/          layout (loader, header, footer), home and one folder per page, /work/[slug]
+app/                 global styles, sitemap, robots, OG image, icon
+components/          header, language switch, loader, theme toggle, page header, project cover and logo
+components/sections/ hero, ticker, work, project index, about, studio, services, experience, contact
+lib/                 content (site, projects, experience), i18n dictionaries, page helpers
+public/              images, logos, portrait, résumé
 ```

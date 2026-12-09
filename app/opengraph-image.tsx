@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${site.name} · ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,17 +16,17 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0c0c0c",
-          color: "#ecebe6",
-          fontFamily: "serif",
+          background: "#0c0c0d",
+          color: "#f2f4f7",
+          fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#8c8b86" }}>
+        <div style={{ fontSize: 22, letterSpacing: 4, textTransform: "uppercase", color: "#3ccfbf" }}>
           {site.role}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: -3 }}>{site.name}</div>
-          <div style={{ fontSize: 40, marginTop: 24, color: "#7d9bff", fontStyle: "italic" }}>
+          <div style={{ fontSize: 40, marginTop: 24, color: "#3ccfbf" }}>
             Websites, apps and the systems behind them.
           </div>
         </div>

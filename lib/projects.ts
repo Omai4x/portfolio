@@ -1,3 +1,6 @@
+import type { Locale } from "./i18n";
+import { projectsFr } from "./projects-fr";
+
 export type Category = "Platform" | "Mobile" | "Website" | "Commerce";
 export type Status = "Live" | "In development" | "Launching soon" | "Private";
 
@@ -16,6 +19,9 @@ export type Project = {
   image?: string;
   /** Cover tint (any CSS color) used when there is no screenshot. */
   tint: string;
+  /** Square logo in /public/logos. "fill" logos carry their own background. */
+  logo?: string;
+  logoFit?: "contain" | "fill";
   live?: string;
   source?: string;
   featured?: boolean;
@@ -40,6 +46,8 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Convex", "Clerk", "Tailwind", "Turborepo"],
     tint: "#b4232c",
+    logo: "/logos/hellena.webp",
+    logoFit: "contain",
     live: "https://portal.hellenahospital.com",
     featured: true,
   },
@@ -60,6 +68,8 @@ export const projects: Project[] = [
     ],
     stack: ["Expo", "React Native", "Convex", "Clerk", "Next.js", "Paystack"],
     tint: "#1f8a5b",
+    logo: "/logos/hustla.webp",
+    logoFit: "fill",
     featured: true,
   },
   {
@@ -81,6 +91,8 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Jetpack Compose", "Android"],
     image: "/projects/neocalc.jpg",
     tint: "#e0561b",
+    logo: "/logos/neocalc.webp",
+    logoFit: "fill",
     live: "https://omai4x.github.io/neocalc/",
     source: "https://github.com/Omai4x/neocalc",
     featured: true,
@@ -102,6 +114,8 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind", "Convex", "Clerk", "Cloudinary"],
     tint: "#14532d",
+    logo: "/logos/riche-ou-rien.webp",
+    logoFit: "fill",
     live: "https://riche-ou-rien.vercel.app",
     featured: true,
   },
@@ -122,6 +136,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "Tailwind"],
     image: "/projects/hellena-hospital.jpg",
     tint: "#9f1d22",
+    logo: "/logos/hellena.webp",
+    logoFit: "contain",
     live: "https://hellenahospital.com",
     featured: true,
   },
@@ -143,6 +159,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Convex", "Clerk", "Paystack", "Flutterwave"],
     image: "/projects/averion-hair.jpg",
     tint: "#a07a2c",
+    logo: "/logos/averion-hair.webp",
+    logoFit: "contain",
     live: "https://averionhair.com",
     featured: true,
   },
@@ -152,8 +170,8 @@ export const projects: Project[] = [
     year: "2026",
     category: "Website",
     status: "Live",
-    role: "Design & engineering",
-    summary: "A company site for Techlix Inc and its ventures, with a dashboard that edits every page.",
+    role: "Lead developer",
+    summary: "The company site for Techlix Inc and its ventures, with a dashboard that edits every page.",
     overview:
       "A Next.js site whose content is fully editable from an admin dashboard. Saving updates the live site immediately, and scheduled posts go live on their own.",
     highlights: [
@@ -162,7 +180,9 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "Convex", "Clerk", "shadcn/ui", "Tailwind"],
     tint: "#2563eb",
-    live: "https://techlix-blond.vercel.app",
+    logo: "/logos/techlix.webp",
+    logoFit: "contain",
+    live: "https://techlixinc.com",
   },
   {
     slug: "mechandme",
@@ -170,7 +190,7 @@ export const projects: Project[] = [
     year: "2026",
     category: "Mobile",
     status: "In development",
-    role: "Design & engineering",
+    role: "Lead developer · Techlix Inc",
     summary: "Roadside assistance in one app, connecting drivers with nearby mechanics and tow trucks.",
     overview:
       "A marketplace for three groups: drivers who need repairs or recovery, mechanics and workshops, and tow-truck operators. Drivers compare nearby providers, chat, request a job and follow it live.",
@@ -180,6 +200,8 @@ export const projects: Project[] = [
     ],
     stack: ["React Native", "Expo", "TypeScript", "Convex", "Clerk"],
     tint: "#ca8a04",
+    logo: "/logos/mechandme.webp",
+    logoFit: "contain",
   },
   {
     slug: "vault",
@@ -198,6 +220,8 @@ export const projects: Project[] = [
     ],
     stack: ["Kotlin", "Swift", "Android", "iOS"],
     tint: "#334155",
+    logo: "/logos/vault.webp",
+    logoFit: "fill",
   },
   {
     slug: "campusping",
@@ -205,7 +229,7 @@ export const projects: Project[] = [
     year: "2026",
     category: "Mobile",
     status: "Private",
-    role: "Solo developer",
+    role: "Built at NeoWeb Services",
     summary: "A reminder and study assistant for Nigerian university students that runs fully on the device.",
     overview:
       "Reminders for assignments, tests, exams and fees, a weekly timetable, a course-PDF library, a GPA calculator and an attendance tracker, with no account and no network calls.",
@@ -216,6 +240,8 @@ export const projects: Project[] = [
     ],
     stack: ["Kotlin", "Jetpack Compose", "Android"],
     tint: "#7c3aed",
+    logo: "/logos/campusping.webp",
+    logoFit: "contain",
   },
   {
     slug: "djos",
@@ -230,6 +256,8 @@ export const projects: Project[] = [
     highlights: ["Product catalogue and services managed from the CMS", "Djos Trace IMEI register"],
     stack: ["Next.js", "TypeScript", "Tailwind"],
     tint: "#52525b",
+    logo: "/logos/djos.webp",
+    logoFit: "fill",
   },
   {
     slug: "averion",
@@ -245,6 +273,8 @@ export const projects: Project[] = [
     stack: ["React", "Vite", "TypeScript"],
     image: "/projects/averion.jpg",
     tint: "#1d4ed8",
+    logo: "/logos/averion.webp",
+    logoFit: "contain",
     live: "https://getaverion.com",
   },
   {
@@ -280,6 +310,8 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "JavaScript"],
     image: "/projects/sarl-nas.jpg",
     tint: "#c62828",
+    logo: "/logos/sarl-nas.webp",
+    logoFit: "contain",
     live: "https://omai4x.github.io/sarl-nas/",
     source: "https://github.com/Omai4x/sarl-nas",
   },
@@ -295,6 +327,8 @@ export const projects: Project[] = [
     highlights: ["Live tracking over Socket.IO", "Dispatch and delivery workflow backed by PostgreSQL"],
     stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Socket.IO"],
     tint: "#ea580c",
+    logo: "/logos/swiftdrop.webp",
+    logoFit: "fill",
   },
   {
     slug: "university-result-management-system",
@@ -316,6 +350,12 @@ export const projects: Project[] = [
   },
 ];
 
-export const featured = projects.filter((p) => p.featured);
 export const categories: Category[] = ["Platform", "Mobile", "Commerce", "Website"];
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Projects with their copy in the requested language. */
+export function getProjects(locale: Locale): Project[] {
+  if (locale === "en") return projects;
+  return projects.map((p) => ({ ...p, ...(projectsFr[p.slug] ?? {}) }));
+}
+export const getFeatured = (locale: Locale) => getProjects(locale).filter((p) => p.featured);
+export const getProject = (locale: Locale, slug: string) => getProjects(locale).find((p) => p.slug === slug);
