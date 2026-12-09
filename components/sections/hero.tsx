@@ -40,7 +40,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
         <motion.dl {...up(0)} className="grid grid-cols-2 border-y border-line md:grid-cols-4">
           {[
             { k: h.tag, v: site.name },
-            { k: h.mast.edition, v: String(new Date().getFullYear()) },
+            { k: h.mast.role, v: h.mast.roleValue },
             { k: h.mast.focus, v: h.mast.focusValue },
             { k: h.mast.status, v: h.available, live: true },
           ].map((m, i) => (
