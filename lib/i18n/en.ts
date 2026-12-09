@@ -62,6 +62,7 @@ const en = {
     Website: "Company and brand sites, fast and bilingual.",
   },
   hero: {
+    mast: { edition: "Edition", focus: "Focus", focusValue: "Web, mobile & platforms", status: "Status" },
     tag: "Portfolio",
     available: "Available for new projects",
     line1: "I design and build",

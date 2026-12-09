@@ -64,6 +64,7 @@ const fr: Dictionary = {
     Website: "Sites d'entreprise et de marque, rapides et bilingues.",
   },
   hero: {
+    mast: { edition: "Édition", focus: "Domaine", focusValue: "Web, mobile et plateformes", status: "Statut" },
     tag: "Portfolio",
     available: "Disponible pour de nouveaux projets",
     line1: "Je conçois et développe",

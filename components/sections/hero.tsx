@@ -8,7 +8,6 @@ import { company, site, studio } from "@/lib/site";
 import { getProjects } from "@/lib/projects";
 import { fill, href, type Dictionary, type Locale } from "@/lib/i18n";
 import { ProjectLogo } from "@/components/project-logo";
-import { Availability } from "@/components/availability";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -38,12 +37,27 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <section className="pt-32 sm:pt-40">
       <div className="container-page">
-        <motion.div {...up(0)} className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
-          <p className="tag">
-            {site.name} · {h.tag} {new Date().getFullYear()}
-          </p>
-          <Availability t={t} />
-        </motion.div>
+        <motion.dl {...up(0)} className="grid grid-cols-2 border-y border-line md:grid-cols-4">
+          {[
+            { k: h.tag, v: site.name },
+            { k: h.mast.edition, v: String(new Date().getFullYear()) },
+            { k: h.mast.focus, v: h.mast.focusValue },
+            { k: h.mast.status, v: h.available, live: true },
+          ].map((m, i) => (
+            <div
+              key={m.k}
+              className={`py-4 ${i % 2 ? "border-l border-line pl-5" : "md:pl-0"} ${i === 2 ? "border-t border-line md:border-t-0 md:border-l md:pl-5" : ""} ${
+                i === 3 ? "border-t border-line md:border-t-0" : ""
+              }`}
+            >
+              <dt className="tag text-[0.62rem]">{m.k}</dt>
+              <dd className="mt-1.5 flex items-center gap-2 text-[0.95rem] text-fg">
+                {m.live && <span className="h-2 w-2 shrink-0 rounded-full bg-ok" aria-hidden="true" />}
+                {m.v}
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
