@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
+  // One designed 404 for every unknown address, whatever the language prefix.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       // One address for search engines: www goes to the bare domain.
@@ -12,12 +14,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/", destination: "/en", permanent: true },
-      // Links without a language prefix go to the English page.
-      {
-        source: "/:path(work|projects|about|services|experience|contact)/:rest*",
-        destination: "/en/:path/:rest*",
-        permanent: false,
-      },
+      // Page links without a language prefix go to the English page. Only page
+      // paths match: files such as /projects/neocalc.jpg must never be redirected.
+      { source: "/:path(work|projects|about|services|experience|contact)", destination: "/en/:path", permanent: false },
+      { source: "/work/:slug([a-z0-9-]+)", destination: "/en/work/:slug", permanent: false },
     ];
   },
 };
