@@ -12,15 +12,11 @@ npm run build      # production build (every page is prerendered)
 npm run typecheck
 ```
 
-## Deploy (Vercel or Netlify)
+## Deploy
 
-Import the repository; the defaults work with no build settings. Then set one environment variable:
-
-```
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
-
-It's used for canonical URLs, the sitemap, `robots.txt` and Open Graph images.
+Live at https://emmanuelokechukwu.online on Vercel (project `emmanuel-okechukwu`). Every push to `main`
+deploys to production automatically; other branches get preview deployments. DNS for the domain is
+managed by Vercel.
 
 ## SEO and environment variables
 
