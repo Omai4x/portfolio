@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://omai4x.github.io/portfolio/sitemap.xml

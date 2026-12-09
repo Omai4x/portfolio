@@ -1,62 +1,46 @@
 # Emmanuel Okechukwu — Portfolio
 
-A cinematic, dark-mode developer portfolio built with **plain HTML, CSS, and JavaScript** — no build step, no framework. Converted from an earlier Next.js/React app while preserving the design and interactions.
+Personal portfolio built with **Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4**.
+Editorial, minimal design with light and dark themes (follows the system setting, with a toggle).
 
 ## Run locally
 
-It's a static site — just serve the folder:
-
 ```bash
-python3 -m http.server 8000
-# or
-npx serve .
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (every page is prerendered)
+npm run typecheck
 ```
 
-Then open http://localhost:8000. (Open with a server rather than `file://` so absolute paths like `/css/styles.css` resolve.)
+## Deploy (Vercel or Netlify)
 
-## Deploy
+Import the repository; the defaults work with no build settings. Then set one environment variable:
 
-Drop the whole folder on any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3). No configuration or build command needed.
+```
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+It's used for canonical URLs, the sitemap, `robots.txt` and Open Graph images.
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Projects (title, summary, highlights, stack, links, screenshot) | `lib/projects.ts` |
+| Experience timeline | `lib/experience.ts` |
+| Name, email, socials, capabilities, tech stack | `lib/site.ts` |
+| Page copy (hero, about, contact) | `components/sections/*.tsx` |
+
+- A project is shown in **Selected work** when `featured: true`; every project appears in the index and gets its own page at `/work/<slug>`.
+- Project screenshots go in `public/projects/`. A project with no `image` gets a typographic cover in its `tint` color.
+- Portrait: `public/portrait/emmanuel.jpg`. Résumé: `public/resume/emmanuel-okechukwu-resume.pdf`.
 
 ## Structure
 
 ```
-index.html        # the whole page (markup + SEO/meta + Tailwind config + JSON-LD)
-css/styles.css    # component classes, keyframes, reveal & nav styles
-js/main.js        # data + rendering + all interactions
-js/background.js  # 2D-canvas particle/star background
-assets/           # portrait, logo, project screenshots, résumé, og image
-favicon.svg  robots.txt  sitemap.xml
+app/                 layout, home page, /work/[slug], sitemap, robots, OG image, icon
+components/          header, footer, theme toggle, project cover, reveal animation
+components/sections/ hero, featured work + project index, about, experience, contact
+lib/                 content data (site, projects, experience)
+public/              images, portrait, résumé
 ```
-
-## How it works
-
-- **Styling** — [Tailwind CSS](https://tailwindcss.com) **precompiled** to a small static `css/tailwind.css` (only the classes actually used) for fast, render-blocking-free loads. Theme lives in `tailwind.config.js`; bespoke classes (`.glass`, `.hud`, reveal, nav) live in `css/styles.css`.
-- **Fonts** — Geist + Geist Mono from Google Fonts.
-- **Icons** — [Lucide](https://lucide.dev) (`<i data-lucide="…">`) for UI icons; [Simple Icons](https://simpleicons.org) CDN for brand logos.
-- **Smooth scroll** — [Lenis](https://github.com/darkroomengineering/lenis) via CDN.
-- **Interactions** (`js/main.js`) — typewriter, scroll reveals (IntersectionObserver), magnetic buttons, 3D card tilt, skills filter, animated counters, live-preview modal, and marquees. All respect `prefers-reduced-motion`.
-- **Background** (`js/background.js`) — a 2D `<canvas>` of drifting dust + a twinkling starfield with pointer parallax.
-
-## Editing content
-
-All content lives in two places:
-
-- **Text-heavy sections** (hero, about, headings, contact) — edit directly in `index.html`.
-- **Repeating lists** (skills, projects, timeline, stats, testimonials, socials, hero tech tiles) — edit the data arrays near the top of `js/main.js`.
-
-To swap images, replace files in `assets/` (keep the same names) or update the paths in the data arrays.
-
-### Rebuilding the CSS
-
-If you **add or remove Tailwind classes** (in `index.html` or `js/main.js`), regenerate the stylesheet:
-
-```bash
-npx tailwindcss@3 -c tailwind.config.js -i tailwind.input.css -o css/tailwind.css --minify
-```
-
-You only need this when class usage changes — the site otherwise runs with no build step.
-
-### Contact form
-
-The form is **visual-only** — on submit it shows a success state but does not send. To make it live, point the `<form>` at a service like [Formspree](https://formspree.io) or wire up your own endpoint in the `contactForm()` handler in `js/main.js`.
