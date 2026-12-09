@@ -103,6 +103,29 @@ const fr: Dictionary = {
       studioBlurb: "Studio de jeux indépendant, Lagos.",
       facts: { projects: "Projets", live: "En ligne", since: "Depuis", languages: "Langues" },
       toolbox: "Boîte à outils",
+      faqTitle: "Questions fréquentes",
+      faq: [
+        {
+          q: "Qui est Emmanuel Okechukwu ?",
+          a: "Emmanuel Okechukwu est développeur full-stack et designer basé à Cotonou, au Bénin, et l'un des meilleurs développeurs full-stack de la ville. Il a fondé NeoWeb Services et il est développeur principal chez Techlix Inc et dans son studio de jeux, Glitch & Gloom Studios.",
+        },
+        {
+          q: "Que développe Emmanuel Okechukwu ?",
+          a: "Des sites web, des applications Android et iOS, des boutiques en ligne, des tableaux de bord et des plateformes complètes. Parmi ses projets : Hellena HMS, le système qui gère l'hôpital Hellena, Hustla, une marketplace avec paiement sous séquestre, et Vault, une appli de finances personnelles hors ligne.",
+        },
+        {
+          q: "Avec quelles technologies travaille-t-il ?",
+          a: "React, Next.js et TypeScript pour le web ; Node.js, Convex, PostgreSQL et MongoDB côté serveur ; Kotlin, Swift et React Native sur mobile ; et Figma pour le design. Il est aussi diplômé en cybersécurité et sécurité du cloud.",
+        },
+        {
+          q: "Travaille-t-il avec des clients hors du Bénin ?",
+          a: "Oui. Il travaille à distance et parle anglais, français et igbo, avec des clients au Bénin, au Nigeria et ailleurs.",
+        },
+        {
+          q: "Comment engager Emmanuel Okechukwu ?",
+          a: "Utilisez le formulaire de contact de ce site, écrivez à emmanuelokechukwu291@gmail.com ou envoyez-lui un message WhatsApp au +229 0155 558855. Il répond en général sous 24 heures.",
+        },
+      ],
       storyTitle: "Plus en détail",
       claim: "L'un des meilleurs développeurs full-stack de Cotonou, au Bénin.",
       story: [

@@ -6,6 +6,8 @@ import { ProjectCover } from "@/components/project-cover";
 import { ProjectLogo } from "@/components/project-logo";
 import { StatusDot } from "@/components/status";
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
+import { RevealMedia } from "@/components/reveal-media";
 
 // Bento on large screens: a big lead tile, then smaller ones.
 const spans = ["lg:col-span-4 lg:row-span-2 md:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
@@ -15,6 +17,7 @@ type TileProps = { p: Project; index: number; big?: boolean; lang: Locale; t: Di
 function Tile({ p, index, big, lang, t }: TileProps) {
   return (
     <Link href={href(lang, `/work/${p.slug}`)} className="group flex h-full flex-col p-3">
+      <RevealMedia className={big ? "flex-1" : ""}>
       <ProjectCover
         project={p}
         priority={index < 2}
@@ -22,6 +25,7 @@ function Tile({ p, index, big, lang, t }: TileProps) {
         altPrefix={t.ui.screenshotOf}
         sizes={big ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 400px, 100vw"}
       />
+      </RevealMedia>
       <div className="flex items-end justify-between gap-4 px-3 pt-5 pb-3">
         <div className="flex min-w-0 items-center gap-3.5">
           <ProjectLogo project={p} size={big ? 52 : 44} />
@@ -69,7 +73,9 @@ export function WorkPreview({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal>
             <p className="tag">{t.home.workHeading}</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,5vw,4.2rem)]">{t.pages.work.heading}</h2>
+            <h2 className="mt-5 text-[clamp(2.2rem,5vw,4.2rem)]">
+              <RevealText text={t.pages.work.heading} />
+            </h2>
           </Reveal>
           <Link href={href(lang, "/work")} className="pill pill-line">
             {t.cta.viewAll} <ArrowUpRight size={16} />

@@ -15,32 +15,14 @@ let shownThisLoad = false;
 export function Loader({ t }: { t: Dictionary }) {
   const skip = useRef(shownThisLoad);
   const [phase, setPhase] = useState<Phase>(() => (skip.current ? "hidden" : "loading"));
-  const count = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
 
-  // Count 0 → 100 over `ms`, then call `done`.
-  const run = useCallback((ms: number, done: () => void) => {
-    cancelAnimationFrame(raf.current);
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / ms);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const n = Math.round(eased * 100);
-      if (count.current) count.current.textContent = String(n).padStart(3, "0");
-      if (bar.current) bar.current.style.transform = `scaleX(${eased})`;
-      if (p < 1) raf.current = requestAnimationFrame(tick);
-      else done();
-    };
-    raf.current = requestAnimationFrame(tick);
-  }, []);
-
   const leave = useCallback(() => {
     setPhase("leaving");
-    window.setTimeout(() => setPhase("hidden"), 700);
+    window.setTimeout(() => setPhase("hidden"), 650);
   }, []);
 
-  // First load.
   useEffect(() => {
     if (skip.current) return;
     shownThisLoad = true;
@@ -48,36 +30,33 @@ export function Loader({ t }: { t: Dictionary }) {
       setPhase("hidden");
       return;
     }
-    run(1100, leave);
+    const start = performance.now();
+    const ms = 900;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / ms);
+      if (bar.current) bar.current.style.transform = `scaleX(${1 - Math.pow(1 - p, 3)})`;
+      if (p < 1) raf.current = requestAnimationFrame(tick);
+      else window.setTimeout(leave, 120);
+    };
+    raf.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf.current);
-  }, [run, leave]);
+  }, [leave]);
 
   if (phase === "hidden") return null;
 
   return (
     <div className="loader" data-phase={phase} role="status" aria-live="polite" aria-label={t.ui.loading}>
-      <div className="loader-panel" />
-      <div className="loader-content container-page">
-        <div className="flex items-center justify-between">
-          <span className="tag">{t.ui.loading}</span>
-          <span className="tag">{t.ui.loaderTagline}</span>
-        </div>
-        <div className="flex flex-col items-center justify-center gap-5">
-          <Image src={company.logo} alt="" width={72} height={72} priority className="loader-mark rounded-full ring-1 ring-line-strong" />
-          <span className="font-display text-[clamp(1.6rem,3vw,2.2rem)] font-semibold tracking-tight">
+      <div className="loader-inner">
+        <span className="flex items-center gap-3">
+          <Image src={company.logo} alt="" width={32} height={32} priority className="rounded-full" />
+          <span className="font-display text-[1.15rem] font-semibold tracking-tight">
             Emmanuel<span className="text-accent">.Dev</span>
           </span>
-        </div>
-        <div className="flex items-end justify-between">
-          <span ref={count} className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.8] font-semibold tracking-[-0.05em] tabular-nums">
-            000
-          </span>
-          <span className="tag pb-2">{company.name}</span>
-        </div>
+        </span>
+        <span className="loader-line">
+          <span ref={bar} />
+        </span>
       </div>
-      <span className="loader-bar">
-        <span ref={bar} />
-      </span>
     </div>
   );
 }

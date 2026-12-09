@@ -5,6 +5,7 @@ import { ServicePicker } from "@/components/service-picker";
 import { stack } from "@/lib/site";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
 
 function Capabilities({ t, limit }: { t: Dictionary; limit?: number }) {
   return (
@@ -36,7 +37,9 @@ export function ServicesPreview({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal>
             <p className="tag">{t.pages.services.title}</p>
-            <h2 className="mt-5 text-[clamp(2.2rem,5vw,4.2rem)]">{t.home.servicesHeading}</h2>
+            <h2 className="mt-5 text-[clamp(2.2rem,5vw,4.2rem)]">
+              <RevealText text={t.home.servicesHeading} />
+            </h2>
           </Reveal>
           <Link href={href(lang, "/services")} className="pill pill-line">
             {t.cta.viewAll} <ArrowUpRight size={16} />
@@ -73,7 +76,9 @@ export function Services({ t }: { t: Dictionary }) {
         <div className="mt-24 grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <Reveal>
             <p className="tag">{s.howTitle}</p>
-            <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.8rem)]">{s.howHeading}</h2>
+            <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.8rem)]">
+              <RevealText text={s.howHeading} />
+            </h2>
           </Reveal>
           <ol className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
             {t.workflow.map((w, i) => (

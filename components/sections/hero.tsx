@@ -99,7 +99,13 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
           </div>
 
           <motion.figure {...up(0.25)} className="lg:col-span-4">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-line bg-elev">
+            <motion.div
+              className="relative aspect-[4/5] overflow-hidden rounded-[18px] border border-line bg-elev"
+              data-reveal-media
+              initial={{ clipPath: "inset(100% 0% 0% 0% round 18px)" }}
+              animate={{ clipPath: "inset(0% 0% 0% 0% round 18px)" }}
+              transition={{ duration: 1.4, delay: 0.2, ease: [0.76, 0, 0.24, 1] }}
+            >
               <Image
                 src={site.portrait}
                 alt={`${t.ui.portraitOf} ${site.name}`}
@@ -108,7 +114,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
                 sizes="(min-width: 1024px) 380px, 90vw"
                 className="object-cover object-top"
               />
-            </div>
+            </motion.div>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
               {meta.map((m) => (
                 <div key={m.k}>

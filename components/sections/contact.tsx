@@ -7,6 +7,8 @@ import { CopyEmail } from "@/components/copy-email";
 import { ContactForm } from "@/components/contact-form";
 import { Availability } from "@/components/availability";
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
+import { RevealMedia } from "@/components/reveal-media";
 
 const links = [
   { label: "WhatsApp", value: site.whatsappLabel, href: site.whatsapp, Icon: WhatsappIcon },
@@ -19,12 +21,13 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
   const c = t.pages.contact;
   const rows = [
     { label: t.cta.talk, value: t.nav.contact, href: href(lang, "/contact"), internal: true },
-    { label: "Email", value: site.email, href: `mailto:${site.email}?subject=${encodeURIComponent(t.cta.workOn)}` },
+    { label: "Email", value: site.email.replace("@", "\u200b@"), href: `mailto:${site.email}?subject=${encodeURIComponent(t.cta.workOn)}` },
     { label: "WhatsApp", value: site.whatsappLabel, href: site.whatsapp },
     { label: "LinkedIn", value: "Emmanuel Okechukwu", href: site.linkedin },
   ];
   return (
-    <section className="mt-16 bg-accent text-accent-ink">
+    <RevealMedia from="inset" className="mt-16">
+    <section className="bg-accent text-accent-ink">
       <div className="container-page grid gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-7">
           <p className="flex items-center gap-2 font-mono text-[0.72rem] tracking-[0.14em] uppercase">
@@ -32,9 +35,9 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
             {t.hero.available}
           </p>
           <h2 className="mt-8 text-[clamp(2.8rem,6.2vw,5.8rem)] leading-[0.9] tracking-[-0.045em]">
-            {c.heading}
+            <RevealText text={c.heading} />
             <br />
-            <span className="opacity-60">{c.headingMuted}</span>
+            <RevealText text={c.headingMuted} className="opacity-60" delay={0.25} />
           </h2>
           <p className="mt-8 max-w-[40ch] text-[1.1rem] leading-relaxed opacity-80">{c.intro}</p>
         </Reveal>
@@ -45,7 +48,7 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
                 <>
                   <span className="min-w-0">
                     <span className="block font-mono text-[0.68rem] tracking-[0.14em] uppercase opacity-70">{r.label}</span>
-                    <span className="mt-1 block font-display text-[clamp(1.05rem,1.7vw,1.35rem)] font-semibold tracking-tight break-all">
+                    <span className="mt-1 block font-display text-[clamp(1.05rem,1.7vw,1.35rem)] font-semibold tracking-tight [overflow-wrap:anywhere]">
                       {r.value}
                     </span>
                   </span>
@@ -73,6 +76,7 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
         </Reveal>
       </div>
     </section>
+    </RevealMedia>
   );
 }
 

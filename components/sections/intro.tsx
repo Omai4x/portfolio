@@ -6,6 +6,7 @@ import { languages } from "@/lib/experience";
 import { getProjects } from "@/lib/projects";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { Reveal } from "@/components/reveal";
+import { RevealText } from "@/components/reveal-text";
 
 type Props = { lang: Locale; t: Dictionary; compact?: boolean };
 
@@ -33,11 +34,9 @@ export function Intro({ lang, t, compact }: Props) {
             <p className="tag">{a.title}</p>
           </Reveal>
           <div className="lg:col-span-9">
-            <Reveal>
-              <h2 className="text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.05]">
-                {a.heading} <span className="text-muted">{a.headingMuted}</span>
-              </h2>
-            </Reveal>
+            <h2 className="text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.05]">
+              <RevealText text={a.heading} stagger={0.03} /> <RevealText text={a.headingMuted} className="text-muted" delay={0.35} />
+            </h2>
             <Reveal delay={0.1}>
               <div className="mt-10 grid gap-6 text-fg-2 md:grid-cols-2">
                 <p>{a.p1}</p>

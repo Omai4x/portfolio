@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { site } from "@/lib/site";
 import { fill, type Dictionary } from "@/lib/i18n";
 import { serviceIcons } from "./service-icons";
+import { RevealText } from "./reveal-text";
 
 /** "What do you need?": pick a need, see the matching service and get in touch about it. */
 export function ServicePicker({ t }: { t: Dictionary }) {
@@ -20,7 +21,9 @@ export function ServicePicker({ t }: { t: Dictionary }) {
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div className="lg:col-span-5">
         <p className="tag">{s.pickTag}</p>
-        <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.05]">{s.pickHeading}</h2>
+        <h2 className="mt-5 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.05]">
+          <RevealText text={s.pickHeading} />
+        </h2>
         <ul className="mt-8 border-b border-line" role="tablist" aria-orientation="vertical">
           {t.capabilities.map((cap, i) => {
             const on = i === active;

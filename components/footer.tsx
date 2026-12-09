@@ -3,6 +3,7 @@ import { ArrowUp } from "lucide-react";
 import { nav, site, studio, techlix } from "@/lib/site";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./icons";
+import { RevealText } from "@/components/reveal-text";
 
 const socials = [
   { label: "GitHub", href: site.github, Icon: GithubIcon },
@@ -41,7 +42,8 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
         </div>
 
         <p className="mt-16 text-center font-display text-[clamp(3rem,12.5vw,11rem)] leading-[0.8] font-bold tracking-[-0.06em] select-none" aria-hidden="true">
-          Emmanuel<span className="text-accent">.Dev</span>
+          <RevealText text="Emmanuel" />
+          <RevealText text=".Dev" className="text-accent" delay={0.15} />
         </p>
 
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line py-6 font-mono text-[0.7rem] tracking-wider text-muted uppercase">

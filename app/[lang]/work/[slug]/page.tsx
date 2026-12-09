@@ -12,6 +12,7 @@ import { ProjectLogo } from "@/components/project-logo";
 import { StatusDot } from "@/components/status";
 import { GithubIcon } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
+import { RevealMedia } from "@/components/reveal-media";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -93,9 +94,9 @@ export default async function ProjectPage({ params }: Params) {
       </header>
 
       <div className="container-page section">
-        <Reveal>
+        <RevealMedia>
           <ProjectCover project={project} priority altPrefix={t.ui.screenshotOf} sizes="(min-width: 1240px) 1176px, 100vw" />
-        </Reveal>
+        </RevealMedia>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <Reveal>

@@ -1,4 +1,5 @@
 import { Reveal } from "./reveal";
+import { RevealText } from "@/components/reveal-text";
 
 type Props = { tag: string; title: string; muted?: string; intro?: string; children?: React.ReactNode };
 
@@ -9,9 +10,17 @@ export function PageHeader({ tag, title, muted, intro, children }: Props) {
       <div className="container-page">
         <Reveal>
           <p className="tag">{tag}</p>
-          <h1 className="mt-6 max-w-[16ch] text-[clamp(2.8rem,7vw,6rem)] leading-[0.95]">
-            {title} {muted && <span className="text-muted">{muted}</span>}
-          </h1>
+        </Reveal>
+        <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[0.95]">
+          <RevealText text={title} delay={0.1} />
+          {muted && (
+            <>
+              {" "}
+              <RevealText text={muted} className="text-muted" delay={0.3} />
+            </>
+          )}
+        </h1>
+        <Reveal delay={0.35}>
           {intro && <p className="lead mt-7 max-w-[56ch]">{intro}</p>}
           {children}
         </Reveal>

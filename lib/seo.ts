@@ -1,5 +1,5 @@
 import { company, site, studio, techlix } from "./site";
-import { languages } from "./experience";
+import { certifications, education, languages } from "./experience";
 import type { Dictionary, Locale } from "./i18n";
 import type { Project } from "./projects";
 
@@ -29,6 +29,20 @@ export function personLd(lang: Locale, t: Dictionary) {
       { "@type": "Organization", name: studio.name, url: studio.url },
     ],
     founder: { "@type": "Organization", name: company.name },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Full-Stack Developer",
+      occupationLocation: { "@type": "City", name: "Cotonou, Benin" },
+      skills: "Web development, mobile app development, UI/UX design, e-commerce, cybersecurity",
+    },
+    hasCredential: [
+      ...education.en.map((e) => ({ "@type": "EducationalOccupationalCredential", name: e.title, recognizedBy: { "@type": "Organization", name: e.organization } })),
+      ...certifications.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })),
+    ],
+    makesOffer: t.capabilities.map((c) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: c.title, description: c.body, areaServed: ["Benin", "Nigeria", "Worldwide"] },
+    })),
     knowsAbout: [
       "Full-stack development",
       "Web development",
@@ -87,4 +101,12 @@ export function projectLd(lang: Locale, p: Project) {
 /** Wrap one or more nodes as a JSON-LD script body. */
 export function ld(...nodes: object[]) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
+}
+
+/** Frequently asked questions, mirrored from the visible FAQ. */
+export function faqLd(faq: readonly { q: string; a: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 }
