@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/icons";
 import { CopyEmail } from "@/components/copy-email";
+import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/reveal";
 
 const links = [
@@ -74,30 +75,15 @@ export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
   );
 }
 
-/** The contact page body. */
+/** The contact page body: the form, then direct channels. */
 export function Contact({ t }: { t: Dictionary }) {
   return (
     <section className="section">
-      <div className="container-page grid gap-12 lg:grid-cols-[1.2fr_1fr]">
-        <Reveal>
-          <p className="tag">{t.pages.contact.email}</p>
-          <a
-            href={`mailto:${site.email}?subject=${encodeURIComponent(t.cta.workOn)}`}
-            className="group mt-4 inline-flex items-center gap-3 font-display text-[clamp(1.25rem,2.4vw,2rem)] font-semibold tracking-tight break-all underline decoration-line-strong decoration-2 underline-offset-8 transition-colors hover:decoration-accent"
-          >
-            {site.email}
-            <ArrowUpRight className="h-[0.9em] w-[0.9em] shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </a>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent(t.cta.workOn)}`} className="pill pill-accent">
-              <Mail size={16} /> {t.cta.workOn}
-            </a>
-            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="pill pill-line">
-              {t.cta.whatsapp} <ArrowUpRight size={16} />
-            </a>
-          </div>
+      <div className="container-page grid gap-10 lg:grid-cols-12">
+        <Reveal className="lg:col-span-7">
+          <ContactForm t={t} />
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="lg:col-span-5">
           <ul className="grid gap-3">
             <li className="rounded-[18px] border border-line bg-elev p-5">
               <p className="tag">{t.pages.contact.email}</p>
@@ -116,6 +102,13 @@ export function Contact({ t }: { t: Dictionary }) {
                 </a>
               </li>
             ))}
+            <li className="rounded-[18px] border border-line p-5 text-sm text-fg-2">
+              <p className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
+                {t.hero.available}
+              </p>
+              <p className="mt-2 text-muted">{t.pages.contact.intro}</p>
+            </li>
           </ul>
         </Reveal>
       </div>

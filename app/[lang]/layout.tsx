@@ -4,7 +4,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Loader } from "@/components/loader";
+import { Loader, NavProgress } from "@/components/loader";
 import { site } from "@/lib/site";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
@@ -73,6 +73,7 @@ export default async function RootLayout({ children, params }: Props) {
       <body>
         <Providers>
           <Loader t={t} />
+          <NavProgress />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"

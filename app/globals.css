@@ -163,11 +163,18 @@
 .loader[data-phase="leaving"] .loader-panel { transform: translateY(-100%); }
 .loader[data-phase="leaving"] .loader-content { opacity: 0; transform: translateY(-40px); }
 .loader[data-phase="leaving"] .loader-bar { opacity: 0; }
-.loader[data-phase="covering"] .loader-panel { animation: loader-cover 0.5s cubic-bezier(0.76, 0, 0.24, 1) both; }
-.loader[data-phase="covering"] .loader-content { animation: loader-fade 0.4s 0.25s both; }
 @keyframes loader-in { from { opacity: 0; transform: scale(0.8); } }
-@keyframes loader-cover { from { transform: translateY(100%); } }
-@keyframes loader-fade { from { opacity: 0; } }
 /* Without JavaScript, or with reduced motion, never block the page. */
 @media (scripting: none) { .loader { display: none; } }
 @media (prefers-reduced-motion: reduce) { .loader { display: none; } }
+
+/* Page-switch progress bar */
+.nav-progress {
+  position: fixed; top: 0; left: 0; z-index: 210; height: 2px; width: 100%;
+  background: var(--accent); transform-origin: left; transform: scaleX(0);
+}
+.nav-progress[data-state="running"] { animation: nav-progress 6s cubic-bezier(0.1, 0.7, 0.2, 1) forwards; }
+.nav-progress[data-state="done"] { animation: nav-done 0.45s ease-out forwards; }
+@keyframes nav-done { 0% { transform: scaleX(0.9); opacity: 1; } 50% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes nav-progress { from { transform: scaleX(0); } to { transform: scaleX(0.9); } }
+@media (prefers-reduced-motion: reduce) { .nav-progress { display: none; } }

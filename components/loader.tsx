@@ -6,20 +6,18 @@ import { usePathname } from "next/navigation";
 import type { Dictionary } from "@/lib/i18n";
 import { company } from "@/lib/site";
 
-type Phase = "loading" | "leaving" | "hidden" | "covering";
+type Phase = "loading" | "leaving" | "hidden";
 
-/**
- * Brand loading screen. Covers the page on every full load, and slides back in
- * whenever an internal link changes the page, leaving once the new page is in.
- */
+// Survives the remount when the language changes, so the screen shows once per real load.
+let shownThisLoad = false;
+
+/** Brand loading screen, shown only on a full load or reload. */
 export function Loader({ t }: { t: Dictionary }) {
-  const pathname = usePathname();
-  const [phase, setPhase] = useState<Phase>("loading");
+  const skip = useRef(shownThisLoad);
+  const [phase, setPhase] = useState<Phase>(() => (skip.current ? "hidden" : "loading"));
   const count = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
-  const lastPath = useRef(pathname);
-  const coverStart = useRef(0);
 
   // Count 0 → 100 over `ms`, then call `done`.
   const run = useCallback((ms: number, done: () => void) => {
@@ -44,6 +42,8 @@ export function Loader({ t }: { t: Dictionary }) {
 
   // First load.
   useEffect(() => {
+    if (skip.current) return;
+    shownThisLoad = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPhase("hidden");
       return;
@@ -51,44 +51,6 @@ export function Loader({ t }: { t: Dictionary }) {
     run(1100, leave);
     return () => cancelAnimationFrame(raf.current);
   }, [run, leave]);
-
-  // Internal link clicked: cover the page straight away.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as HTMLElement).closest("a");
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      coverStart.current = performance.now();
-      if (count.current) count.current.textContent = "000";
-      if (bar.current) bar.current.style.transform = "scaleX(0)";
-      setPhase("covering");
-      run(700, () => {});
-    };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, [run]);
-
-  // New page rendered: finish the count, then reveal it.
-  useEffect(() => {
-    if (pathname === lastPath.current) return;
-    lastPath.current = pathname;
-    if (phase !== "covering") return;
-    // The new page opens at its top while the screen is covered.
-    if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" });
-    const wait = Math.max(0, 750 - (performance.now() - coverStart.current));
-    const id = window.setTimeout(() => run(200, leave), wait);
-    return () => window.clearTimeout(id);
-  }, [pathname, phase, run, leave]);
-
-  // Never get stuck covering the page.
-  useEffect(() => {
-    if (phase !== "covering") return;
-    const id = window.setTimeout(leave, 5000);
-    return () => window.clearTimeout(id);
-  }, [phase, leave]);
 
   if (phase === "hidden") return null;
 
@@ -118,4 +80,42 @@ export function Loader({ t }: { t: Dictionary }) {
       </span>
     </div>
   );
+}
+
+/** Thin progress bar at the top of the screen while an internal page loads. */
+export function NavProgress() {
+  const pathname = usePathname();
+  const [state, setState] = useState<"idle" | "running" | "done">("idle");
+  const last = useRef(pathname);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest("a");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname === location.pathname) return;
+      setState("running");
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
+  useEffect(() => {
+    if (pathname === last.current) return;
+    last.current = pathname;
+    setState("done");
+    const id = window.setTimeout(() => setState("idle"), 500);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
+
+  // Never leave the bar hanging if a navigation is cancelled.
+  useEffect(() => {
+    if (state !== "running") return;
+    const id = window.setTimeout(() => setState("idle"), 8000);
+    return () => window.clearTimeout(id);
+  }, [state]);
+
+  if (state === "idle") return null;
+  return <div className="nav-progress" data-state={state} aria-hidden="true" />;
 }
