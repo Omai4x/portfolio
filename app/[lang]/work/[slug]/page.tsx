@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await resolveLang(params);
   const project = getProject(lang, slug);
   if (!project) return {};
-  return pageMeta(lang, `/work/${slug}`, project.title, project.summary, project.image);
+  // The share image comes from opengraph-image.tsx next to this page.
+  const meta = pageMeta(lang, `/work/${slug}`, project.title, project.summary);
+  delete meta.openGraph?.images;
+  if (meta.twitter) delete meta.twitter.images;
+  return meta;
 }
 
 export default async function ProjectPage({ params }: Params) {

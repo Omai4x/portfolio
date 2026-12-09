@@ -92,6 +92,11 @@ export function ServicePicker({ t }: { t: Dictionary }) {
                 <a href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="pill pill-line">
                   {s.pickWhatsapp}
                 </a>
+                {site.booking && (
+                  <a href={site.booking} target="_blank" rel="noreferrer" className="pill pill-line">
+                    {t.cta.book}
+                  </a>
+                )}
               </div>
             </motion.div>
           </AnimatePresence>

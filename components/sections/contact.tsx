@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { site } from "@/lib/site";
 import { href, type Dictionary, type Locale } from "@/lib/i18n";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/icons";
@@ -20,6 +20,7 @@ const links = [
 export function ContactCta({ lang, t }: { lang: Locale; t: Dictionary }) {
   const c = t.pages.contact;
   const rows = [
+    ...(site.booking ? [{ label: "Cal.com", value: t.cta.book, href: site.booking }] : []),
     { label: t.cta.talk, value: t.nav.contact, href: href(lang, "/contact"), internal: true },
     { label: "Email", value: site.email.replace("@", "\u200b@"), href: `mailto:${site.email}?subject=${encodeURIComponent(t.cta.workOn)}` },
     { label: "WhatsApp", value: site.whatsappLabel, href: site.whatsapp },
@@ -90,6 +91,22 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-5">
           <ul className="grid gap-3">
+            {site.booking && (
+              <li>
+                <a
+                  href={site.booking}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-[18px] bg-accent p-5 text-accent-ink transition-opacity hover:opacity-90"
+                >
+                  <span>
+                    <span className="block font-display text-lg font-semibold tracking-tight">{t.cta.book}</span>
+                    <span className="mt-1 block text-sm opacity-80">{t.cta.bookHint}</span>
+                  </span>
+                  <CalendarDays size={22} className="shrink-0 transition-transform group-hover:scale-110" />
+                </a>
+              </li>
+            )}
             <li className="rounded-[18px] border border-line bg-elev p-5">
               <p className="tag">{t.pages.contact.email}</p>
               <CopyEmail email={site.email} copiedLabel={t.ui.copied} copyLabel={t.ui.copy} />

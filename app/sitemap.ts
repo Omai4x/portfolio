@@ -2,11 +2,19 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
 import { nav, site } from "@/lib/site";
 import { locales } from "@/lib/i18n";
+import { articles } from "@/lib/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const paths = ["", ...nav.map((n) => n.path), ...projects.map((p) => `/work/${p.slug}`)];
-  return paths.flatMap((path) =>
+  // Articles are in English, so only the English page is listed.
+  const posts: MetadataRoute.Sitemap = articles.map((a) => ({
+    url: `${site.url}/en/articles/${a.slug}`,
+    lastModified: new Date(a.date),
+    changeFrequency: "yearly",
+    priority: 0.7,
+  }));
+  return [...posts, ...paths.flatMap((path) =>
     locales.map((lang) => ({
       url: `${site.url}/${lang}${path}`,
       lastModified: now,
@@ -17,5 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
       ...(path === "" || path === "/about" ? { images: [`${site.url}${site.portrait}`] } : {}),
     })),
-  );
+  )];
 }

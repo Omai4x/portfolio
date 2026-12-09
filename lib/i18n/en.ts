@@ -13,9 +13,12 @@ const en = {
     about: "About",
     services: "Services",
     experience: "Experience",
+    articles: "Articles",
     contact: "Contact",
   },
   cta: {
+    book: "Book a 20-minute call",
+    bookHint: "Pick a time that suits you. Free, no commitment.",
     talk: "Let's talk about your project",
     talkShort: "Let's talk",
     workOn: "Let's work on your project",
@@ -35,6 +38,8 @@ const en = {
     email: "Email me",
   },
   ui: {
+    whatsappFab: "Chat on WhatsApp",
+    whatsappMessage: "Hi Emmanuel, I found your portfolio and I'd like to talk about a project.",
     menuOpen: "Open menu",
     menuClose: "Close menu",
     theme: "Toggle light and dark theme",
@@ -81,6 +86,18 @@ const en = {
   },
   ticker: ["Web apps", "Android", "iOS", "Platforms", "Storefronts", "Brand design", "Games", "Dashboards"],
   pages: {
+    articles: {
+      title: "Articles",
+      heading: "Notes from",
+      headingMuted: "the build.",
+      intro: "How I designed and built some of my projects: the decisions, the architecture and what I learned.",
+      minutes: "min read",
+      englishNote: "",
+      back: "All articles",
+      project: "The project",
+      viewProject: "View the project",
+      more: "Keep reading",
+    },
     work: {
       title: "Selected work",
       heading: "Things I've shipped",

@@ -15,9 +15,12 @@ const fr: Dictionary = {
     about: "À propos",
     services: "Services",
     experience: "Parcours",
+    articles: "Articles",
     contact: "Contact",
   },
   cta: {
+    book: "Réserver un appel de 20 min",
+    bookHint: "Choisissez un créneau qui vous convient. Gratuit, sans engagement.",
     talk: "Parlons de votre projet",
     talkShort: "Parlons-en",
     workOn: "Travaillons sur votre projet",
@@ -37,6 +40,8 @@ const fr: Dictionary = {
     email: "M'écrire",
   },
   ui: {
+    whatsappFab: "Discuter sur WhatsApp",
+    whatsappMessage: "Bonjour Emmanuel, j'ai vu votre portfolio et j'aimerais parler d'un projet.",
     menuOpen: "Ouvrir le menu",
     menuClose: "Fermer le menu",
     theme: "Basculer entre thème clair et sombre",
@@ -83,6 +88,18 @@ const fr: Dictionary = {
   },
   ticker: ["Applis web", "Android", "iOS", "Plateformes", "Boutiques", "Identité visuelle", "Jeux", "Tableaux de bord"],
   pages: {
+    articles: {
+      title: "Articles",
+      heading: "Carnets",
+      headingMuted: "de fabrication.",
+      intro: "Comment j'ai conçu et développé certains de mes projets : les choix, l'architecture et ce que j'en ai appris.",
+      minutes: "min de lecture",
+      englishNote: "Les articles sont rédigés en anglais.",
+      back: "Tous les articles",
+      project: "Le projet",
+      viewProject: "Voir le projet",
+      more: "À lire aussi",
+    },
     work: {
       title: "Réalisations",
       heading: "Ce que j'ai livré",

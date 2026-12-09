@@ -22,6 +22,7 @@ The navbar mark is the NeoWeb Services logo; the wordmark reads "Emmanuel.Dev".
 
 ## Content
 
+- Articles: `lib/articles.ts` (English; every fact must come from the project or its repo).
 - Projects: `lib/projects.ts` (featured ones show as large cards; every project gets `/work/<slug>`).
 - Experience, education, certifications, languages: `lib/experience.ts` (per locale); the source of truth is the résumé in `public/resume/`.
 - Identity, socials, nav, tech stack, NeoWeb / Techlix / studio info: `lib/site.ts`. Capabilities and workflow text: the dictionaries.

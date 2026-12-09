@@ -2,6 +2,7 @@ import { company, site, stack, studio, techlix } from "@/lib/site";
 import { certifications, education, experience, languages } from "@/lib/experience";
 import { getProjects } from "@/lib/projects";
 import { getDictionary } from "@/lib/i18n";
+import { articles } from "@/lib/articles";
 
 export const dynamic = "force-static";
 
@@ -36,6 +37,10 @@ export function GET() {
       (p) => `- [${p.title}](${u}/en/work/${p.slug}) (${p.year}, ${t.status[p.status].toLowerCase()}): ${p.summary}${p.live ? ` Live at ${p.live}.` : ""}`,
     ),
     "",
+    "## Articles",
+    "",
+    ...articles.map((a) => `- [${a.title}](${u}/en/articles/${a.slug}): ${a.description}`),
+    "",
     "## Experience",
     "",
     ...experience.en.map((r) => `- ${r.title}, ${r.organization} (${r.period})${r.description ? `: ${r.description}` : ""}`),
@@ -68,6 +73,7 @@ export function GET() {
     `- [Work](${u}/en/work)`,
     `- [All projects](${u}/en/projects)`,
     `- [Experience](${u}/en/experience)`,
+    `- [Articles](${u}/en/articles)`,
     `- [Contact](${u}/en/contact)`,
     "",
   ];

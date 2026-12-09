@@ -95,10 +95,10 @@ export const projectsFr: Record<string, Copy> = {
     role: "Développeur solo",
     summary: "Une appli de finances personnelles privée et hors ligne, native sur Android et iPhone.",
     overview:
-      "Vault montre exactement où est votre argent et où il part, entre espèces, banque et mobile money, en XOF et en NGN. Sans cloud, sans compte et sans aucun accès réseau.",
+      "Vault montre exactement où est votre argent et où il part, entre espèces, banque et mobile money, en XOF et en NGN. Sans cloud, sans compte, sans statistiques, et entièrement utilisable hors ligne.",
     highlights: [
       "Kotlin natif sur Android et Swift sur iOS, vérifiés contre un même jeu de règles monétaires",
-      "Aucune permission internet : seule une sauvegarde exportée par l'utilisateur quitte l'appareil",
+      "Fonctionne entièrement hors ligne : la seule fonction réseau est un taux de change en direct, activé au choix, et les sauvegardes sont des fichiers chiffrés exportés par l'utilisateur",
       "Anglais et français dès le premier jour",
     ],
   },

@@ -4,10 +4,13 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { WhatsappButton } from "@/components/whatsapp-button";
 import { Loader, NavProgress } from "@/components/loader";
 import { site } from "@/lib/site";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { ld, personLd, websiteLd } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -84,7 +87,10 @@ export default async function RootLayout({ children, params }: Props) {
           <Header lang={lang} t={t} />
           <main id="main">{children}</main>
           <Footer lang={lang} t={t} />
+          <WhatsappButton t={t} />
         </Providers>
+        <Analytics />
+        <SpeedInsights />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(personLd(lang, t), websiteLd(lang)) }} />
       </body>
     </html>

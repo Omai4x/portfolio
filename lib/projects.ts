@@ -212,10 +212,10 @@ export const projects: Project[] = [
     role: "Solo developer",
     summary: "A private, offline-first personal finance app, native on both Android and iPhone.",
     overview:
-      "Vault shows exactly where your money is and where it goes, across cash, bank and mobile money, in XOF and NGN. It has no cloud, no accounts and no network access at all.",
+      "Vault shows exactly where your money is and where it goes, across cash, bank and mobile money, in XOF and NGN. It has no cloud, no accounts and no analytics, and it works fully offline.",
     highlights: [
       "Native Kotlin on Android and Swift on iOS, both verified against a shared set of money-rule fixtures",
-      "No internet permission: the only data that leaves the device is a backup the user exports",
+      "Works fully offline: the only network feature is opt-in live exchange rates, and backups are encrypted files the user exports",
       "English and French from day one",
     ],
     stack: ["Kotlin", "Swift", "Android", "iOS"],

@@ -27,6 +27,8 @@ export const site = {
   resume: "/resume/emmanuel-okechukwu-resume.pdf",
   portrait: "/portrait/emmanuel.jpg",
   available: true,
+  // Cal.com (or similar) booking link; the "Book a call" buttons appear once it is set.
+  booking: process.env.NEXT_PUBLIC_BOOKING_URL || "",
 } as const;
 
 export const nav = [
@@ -35,6 +37,7 @@ export const nav = [
   { key: "about", path: "/about" },
   { key: "services", path: "/services" },
   { key: "experience", path: "/experience" },
+  { key: "articles", path: "/articles" },
   { key: "contact", path: "/contact" },
 ] as const;
 
