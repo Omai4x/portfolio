@@ -17,7 +17,7 @@ const en = {
     contact: "Contact",
   },
   cta: {
-    book: "Book a 20-minute call",
+    book: "Book a 15-minute call",
     bookHint: "Pick a time that suits you. Free, no commitment.",
     talk: "Let's talk about your project",
     talkShort: "Let's talk",

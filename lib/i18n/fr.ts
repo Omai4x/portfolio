@@ -19,7 +19,7 @@ const fr: Dictionary = {
     contact: "Contact",
   },
   cta: {
-    book: "Réserver un appel de 20 min",
+    book: "Réserver un appel de 15 min",
     bookHint: "Choisissez un créneau qui vous convient. Gratuit, sans engagement.",
     talk: "Parlons de votre projet",
     talkShort: "Parlons-en",
