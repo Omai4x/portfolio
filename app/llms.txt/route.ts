@@ -29,7 +29,7 @@ export function GET() {
     `- Role: Full-stack developer and designer`,
     `- Based in: Cotonou, Benin; works remotely with clients in Benin, Nigeria and worldwide`,
     `- Founder of ${company.name}: ${company.description}`,
-    `- Lead developer at ${techlix.name} (${techlix.url}) and ${studio.name} (${studio.url})`,
+    `- ${techlix.role} at ${techlix.name} (${techlix.url}); lead developer at its game studio, ${studio.name} (${studio.url})`,
     `- Languages: ${languages.en.join(", ")}`,
     `- Website: ${u}`,
     "",

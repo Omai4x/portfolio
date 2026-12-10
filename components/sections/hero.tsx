@@ -20,7 +20,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
   const meta = [
     { k: h.metaRole, v: t.meta.role },
     { k: h.metaFounder, v: company.name },
-    { k: h.metaLead, v: h.lead },
+    { k: h.metaDev, v: h.lead },
     { k: h.metaBased, v: h.based },
   ];
   const [before, after] = fill(h.intro, { company: "\u0000", studio: "\u0001" }).split("\u0000");

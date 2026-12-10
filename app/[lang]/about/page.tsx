@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: LangParams) {
   const meta = [
     { k: h.metaRole, v: t.meta.role },
     { k: h.metaFounder, v: company.name },
-    { k: h.metaLead, v: `${techlix.name} · Glitch & Gloom` },
+    { k: h.metaDev, v: `${techlix.name} · Glitch & Gloom` },
     { k: h.metaBased, v: h.based },
   ];
   const [first, ...rest] = site.name.split(" ");

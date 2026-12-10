@@ -77,10 +77,12 @@ const fr: Dictionary = {
     line3a: "on peut",
     line3b: "compter.",
     intro:
-      "Je suis Emmanuel Okechukwu. Je crée des sites web, des applications Android et iOS, et les plateformes qui les font tourner, du système de gestion complet d'un hôpital à une marketplace avec paiement sous séquestre. J'ai fondé {company} et je suis développeur principal chez Techlix Inc et son studio de jeux, {studio}.",
+      "Je suis Emmanuel Okechukwu. Je crée des sites web, des applications Android et iOS, et les plateformes qui les font tourner, du système de gestion complet d'un hôpital à une marketplace avec paiement sous séquestre. J'ai fondé {company}, je suis développeur senior principal et chef de projet chez Techlix Inc, et développeur principal de son studio de jeux, {studio}.",
     metaRole: "Métier",
     metaFounder: "Fondateur",
     metaLead: "Développeur principal",
+    metaDev: "Développeur chez",
+    techlixRole: "Développeur senior principal et chef de projet",
     lead: "Techlix Inc · Glitch & Gloom",
     metaBased: "Basé",
     based: "Nigeria & Bénin · à distance",
@@ -124,7 +126,7 @@ const fr: Dictionary = {
       faq: [
         {
           q: "Qui est Emmanuel Okechukwu ?",
-          a: "Emmanuel Okechukwu est développeur full-stack et designer basé à Cotonou, au Bénin. Il a fondé NeoWeb Services et il est développeur principal chez Techlix Inc et dans son studio de jeux, Glitch & Gloom Studios.",
+          a: "Emmanuel Okechukwu est développeur full-stack et designer basé à Cotonou, au Bénin. Il a fondé NeoWeb Services, il est développeur senior principal et chef de projet chez Techlix Inc, et développeur principal de son studio de jeux, Glitch & Gloom Studios.",
         },
         {
           q: "Que développe Emmanuel Okechukwu ?",
@@ -148,7 +150,7 @@ const fr: Dictionary = {
       story: [
         "Je suis développeur full-stack et designer basé à Cotonou, la capitale économique du Bénin. Je mène un produit de la première esquisse jusqu'au serveur qui le fait tourner : l'identité et l'interface, le front-end, l'API et la base de données, les applis Android et iOS, le déploiement et tout ce qui suit le lancement.",
         "J'ai commencé à développer en 2023. Pendant mes études d'informatique à l'Université St Salomon de Cotonou (licence, de 2022 à 2025), j'ai travaillé dans l'informatique au Nigerian Shippers' Council à Apapa, Lagos, et en freelance comme développeur web et graphiste. Le freelance m'a appris à travailler directement avec les clients, à intégrer les retours et à livrer dans les délais.",
-        "En 2025, j'ai lancé Design by Neo, puis en 2026 j'ai fondé NeoWeb Services, qui réalise des sites web et des applications mobiles pour les entreprises au Bénin. Je suis aussi développeur principal chez Techlix Inc et dans son studio de jeux, Glitch & Gloom Studios, où nous avons sorti Madam Koi Koi.",
+        "En 2025, j'ai lancé Design by Neo, puis en 2026 j'ai fondé NeoWeb Services, qui réalise des sites web et des applications mobiles pour les entreprises au Bénin. Je suis aussi développeur senior principal et chef de projet chez Techlix Inc, et développeur principal de son studio de jeux, Glitch & Gloom Studios, où nous avons sorti Madam Koi Koi.",
         "Mes projets vont de Hellena HMS, le système qui gère un hôpital de l'admission à la facturation, à Hustla, une marketplace avec paiement sous séquestre, en passant par Vault, une appli de finances hors ligne, native sur Android et iPhone. Je travaille avec React, Next.js et TypeScript, Node.js, Convex, PostgreSQL et MongoDB, et Kotlin, Swift et React Native sur mobile.",
         "En 2026, j'ai obtenu un diplôme en cybersécurité et sécurité du cloud : la sécurité fait partie de ma façon de construire, ce n'est pas un ajout. Je parle anglais, français et igbo, ce qui me permet de travailler facilement avec des clients au Bénin, au Nigeria et ailleurs.",
       ],

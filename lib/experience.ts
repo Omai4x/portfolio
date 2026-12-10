@@ -19,7 +19,7 @@ export const experience: Localized<Role[]> = {
         "Fast, mobile-first websites and apps for restaurants, hotels, clinics, schools, salons and shops in Benin, with a free preview of the site before the client pays.",
     },
     {
-      title: "Lead Developer",
+      title: "Principal Senior Developer & Project Manager",
       organization: "Techlix Inc",
       period: "2026 – Present",
       description:
@@ -57,7 +57,7 @@ export const experience: Localized<Role[]> = {
         "Sites web et applis rapides, pensés pour le mobile, pour les restaurants, hôtels, cliniques, écoles, salons et boutiques au Bénin, avec un aperçu gratuit du site avant tout paiement.",
     },
     {
-      title: "Développeur principal",
+      title: "Développeur senior principal et chef de projet",
       organization: "Techlix Inc",
       period: "2026 – Aujourd'hui",
       description:

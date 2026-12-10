@@ -22,7 +22,7 @@ export function Intro({ lang, t, compact }: Props) {
   ];
   const roles = [
     { logo: company.logo, role: t.hero.metaFounder, name: company.name, blurb: a.companyBlurb, url: undefined, round: true },
-    { logo: techlix.logo, role: t.hero.metaLead, name: techlix.name, blurb: "techlixinc.com", url: techlix.url, round: false },
+    { logo: techlix.logo, role: t.hero.techlixRole, name: techlix.name, blurb: "techlixinc.com", url: techlix.url, round: false },
     { logo: studio.emblem, role: t.hero.metaLead, name: studio.name, blurb: a.studioBlurb, url: studio.url, round: false },
   ];
 

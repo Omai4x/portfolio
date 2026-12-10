@@ -73,7 +73,7 @@ export const company = {
 
 export const techlix = {
   name: "Techlix Inc",
-  role: "Lead Developer",
+  role: "Principal Senior Developer & Project Manager",
   url: "https://techlixinc.com",
   logo: "/logos/techlix.webp",
 } as const;
