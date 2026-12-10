@@ -5,6 +5,26 @@ import type { Project } from "./projects";
 
 const personId = () => `${site.url}/#person`;
 const websiteId = () => `${site.url}/#website`;
+const orgId = (key: string) => `${site.url}/#org-${key}`;
+
+/** The organizations Emmanuel founded or works for, each with a stable id. */
+export function organizationsLd() {
+  return [
+    {
+      "@type": "Organization",
+      "@id": orgId("neoweb"),
+      name: company.name,
+      description: company.description,
+      logo: `${site.url}${company.logo}`,
+      url: `${site.url}/en/services`,
+      founder: { "@id": personId() },
+      address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
+      areaServed: ["Benin", "Nigeria", "Worldwide"],
+    },
+    { "@type": "Organization", "@id": orgId("techlix"), name: techlix.name, url: techlix.url },
+    { "@type": "Organization", "@id": orgId("studio"), name: studio.name, url: studio.url, description: studio.description.split(". ")[0] + "." },
+  ];
+}
 
 /** Who Emmanuel is, for search engines (schema.org). */
 export function personLd(lang: Locale, t: Dictionary) {
@@ -20,15 +40,12 @@ export function personLd(lang: Locale, t: Dictionary) {
     email: `mailto:${site.email}`,
     jobTitle: t.meta.role,
     description: t.meta.description,
+    disambiguatingDescription: site.disambiguation,
+    mainEntityOfPage: `${site.url}/${lang}/about`,
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
     homeLocation: { "@type": "Place", name: "Cotonou, Benin" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "St Salomon University", address: "Cotonou, Benin" },
-    worksFor: [
-      { "@type": "Organization", name: company.name },
-      { "@type": "Organization", name: techlix.name, url: techlix.url },
-      { "@type": "Organization", name: studio.name, url: studio.url },
-    ],
-    founder: { "@type": "Organization", name: company.name },
+    worksFor: [{ "@id": orgId("neoweb") }, { "@id": orgId("techlix") }, { "@id": orgId("studio") }],
     hasOccupation: {
       "@type": "Occupation",
       name: "Full-Stack Developer",
@@ -57,7 +74,7 @@ export function personLd(lang: Locale, t: Dictionary) {
       "Cybersecurity",
     ],
     knowsLanguage: languages.en.map((l) => l.replace(/ \(.*\)$/, "")),
-    sameAs: [site.github, site.linkedin],
+    sameAs: [...site.profiles],
   };
 }
 

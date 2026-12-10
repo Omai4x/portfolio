@@ -13,6 +13,10 @@ export const site = {
   description:
     "Emmanuel Okechukwu is a full-stack developer and designer in Cotonou, Benin, and the founder of NeoWeb Services, building websites, mobile apps and the platforms behind them.",
   alternateNames: ["Emmanuel.Dev", "Omai4x"],
+  // One line that sets this Emmanuel Okechukwu apart from others with the same name.
+  // Use it word for word on every profile (GitHub, LinkedIn, X, ...).
+  disambiguation:
+    "Emmanuel Okechukwu (Omai4x) is a full-stack developer and designer in Cotonou, Benin, and the founder of NeoWeb Services. Not to be confused with the physician, public-health researcher, ceramic artist or video editor who share the name.",
   // The public address. NEXT_PUBLIC_SITE_URL wins (set it once you have a custom domain);
   // otherwise Vercel's or Netlify's production URL is used automatically.
   url: siteUrl(),
@@ -27,6 +31,12 @@ export const site = {
   resume: "/resume/emmanuel-okechukwu-resume.pdf",
   portrait: "/portrait/emmanuel.jpg",
   available: true,
+  // Every public profile of Emmanuel's. Search engines use this list (schema.org sameAs)
+  // to tie them to this site, so add each new profile here.
+  profiles: [
+    "https://github.com/Omai4x",
+    "https://www.linkedin.com/in/emmanuel-okechukwu-05878a289",
+  ],
   // Cal.com (or similar) booking link; the "Book a call" buttons appear once it is set.
   booking: process.env.NEXT_PUBLIC_BOOKING_URL || "",
 } as const;

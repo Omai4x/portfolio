@@ -8,7 +8,7 @@ import { WhatsappButton } from "@/components/whatsapp-button";
 import { Loader, NavProgress } from "@/components/loader";
 import { site } from "@/lib/site";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { ld, personLd, websiteLd } from "@/lib/seo";
+import { ld, organizationsLd, personLd, websiteLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
@@ -91,7 +91,7 @@ export default async function RootLayout({ children, params }: Props) {
         </Providers>
         <Analytics />
         <SpeedInsights />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(personLd(lang, t), websiteLd(lang)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld(personLd(lang, t), ...organizationsLd(), websiteLd(lang)) }} />
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ const copy = {
     talk: "Let's talk about your project",
     explore: "Or explore",
     other: "Version française",
-    nav: { work: "Work", projects: "Projects", about: "About", services: "Services", experience: "Experience", contact: "Contact" },
+    nav: { work: "Work", projects: "Projects", about: "About", services: "Services", experience: "Experience", articles: "Articles", contact: "Contact" },
   },
   fr: {
     tag: "Erreur 404 · Page introuvable",
@@ -29,7 +29,7 @@ const copy = {
     talk: "Parlons de votre projet",
     explore: "Ou explorez",
     other: "English version",
-    nav: { work: "Réalisations", projects: "Projets", about: "À propos", services: "Services", experience: "Parcours", contact: "Contact" },
+    nav: { work: "Réalisations", projects: "Projets", about: "À propos", services: "Services", experience: "Parcours", articles: "Articles", contact: "Contact" },
   },
 } as const;
 
