@@ -12,7 +12,7 @@ export const site = {
   role: "Full-Stack Developer & Designer",
   description:
     "Emmanuel Okechukwu is a full-stack developer and designer in Cotonou, Benin, and the founder of NeoWeb Services, building websites, mobile apps and the platforms behind them.",
-  alternateNames: ["Emmanuel.Dev", "Omai4x"],
+  alternateNames: ["Emmanuel Nnamdi Okechukwu", "Emmanuel.Dev", "Omai4x"],
   // One line that sets this Emmanuel Okechukwu apart from others with the same name.
   // Use it word for word on every profile (GitHub, LinkedIn, X, ...).
   disambiguation:
@@ -36,6 +36,7 @@ export const site = {
   profiles: [
     "https://github.com/Omai4x",
     "https://www.linkedin.com/in/emmanuel-okechukwu-05878a289",
+    "https://techlixinc.com/team/emmanuel-nnamdi-okechukwu",
   ],
   // Cal.com (or similar) booking link; the "Book a call" buttons appear once it is set.
   booking: process.env.NEXT_PUBLIC_BOOKING_URL || "",
